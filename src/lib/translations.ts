@@ -25,6 +25,8 @@ export const t = {
       cta1: 'Get your business found →',
       cta2: 'See my work',
       scrollCue: 'Scroll down',
+      rating: '5.0 on Google',
+      ratingLabel: 'Rated 5 out of 5 on Google. See my reviews',
       stats: ['3,000₪, everything included', 'Live in 1–2 weeks', 'No monthly fees'],
     },
     services: {
@@ -204,6 +206,8 @@ export const t = {
       cta1: 'אני רוצה שימצאו אותי ←',
       cta2: 'לעבודות שלי',
       scrollCue: 'גלול למטה',
+      rating: '5.0 בגוגל',
+      ratingLabel: 'דירוג 5 מתוך 5 בגוגל. לביקורות שלי',
       stats: ['3,000₪, הכל כלול', 'באוויר תוך שבוע–שבועיים', 'בלי תשלום חודשי'],
     },
     services: {

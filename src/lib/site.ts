@@ -20,6 +20,9 @@ export const SITE_URL = resolveSiteUrl();
 // they go live (e.g. 'https://www.linkedin.com/in/...', 'https://github.com/...').
 export const PROFILES: string[] = [];
 
+// Google Business Profile: the hero's star rating links here.
+export const GOOGLE_PROFILE_URL = 'https://maps.google.com/?cid=6588228576505400440';
+
 // Phone number, reused from the WhatsApp number (international format, no +,
 // e.g. 972501234567). PHONE_TEL feeds tel: links; PHONE_DISPLAY is the local
 // Israeli format shown on the page (050-123-4567).

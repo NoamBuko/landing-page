@@ -1,5 +1,6 @@
 import { type Translations } from '@/lib/translations';
 import Reveal from './Reveal';
+import { GOOGLE_PROFILE_URL } from '@/lib/site';
 
 interface Props {
   translations: Translations;
@@ -8,6 +9,15 @@ interface Props {
 const CheckIcon = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden className="text-mint">
     <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const Star = () => (
+  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden className="text-[#fbbc04]">
+    <path
+      fill="currentColor"
+      d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L10 14.85 4.75 17.6l1-5.8L1.5 7.7l5.9-.9z"
+    />
   </svg>
 );
 
@@ -83,6 +93,23 @@ export default function Hero({ translations: t }: Props) {
             </li>
           ))}
         </ul>
+      </Reveal>
+
+      <Reveal delay={280}>
+        <a
+          href={GOOGLE_PROFILE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.hero.ratingLabel}
+          className="inline-flex items-center gap-2 mt-[max(1rem,2.5vh)] px-4 py-2 rounded-full border border-white/15 bg-white/5 text-sm lg:text-base font-medium text-white/85 hover:border-white/40 hover:text-white transition-colors"
+        >
+          <span className="flex items-center gap-0.5" dir="ltr">
+            {[0, 1, 2, 3, 4].map((i) => (
+              <Star key={i} />
+            ))}
+          </span>
+          {t.hero.rating}
+        </a>
       </Reveal>
       {/* Scroll cue: desktop and tablet only, hidden on short windows where it could crowd the badges */}
       <a

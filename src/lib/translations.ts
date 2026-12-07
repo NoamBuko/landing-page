@@ -98,6 +98,7 @@ export const t = {
       label: 'What clients say',
       h2: 'Real reviews from real businesses.',
       googleCta: 'All reviews on Google →',
+      translatedNote: 'Translated from Hebrew by Google',
     },
     howItWorks: {
       label: 'How it works',
@@ -344,6 +345,7 @@ export const t = {
       label: 'מה הלקוחות אומרים',
       h2: 'ביקורות אמיתיות מעסקים אמיתיים.',
       googleCta: 'לכל הביקורות בגוגל ←',
+      translatedNote: 'תורגם מאנגלית על ידי Google',
     },
     howItWorks: {
       label: 'איך זה עובד',

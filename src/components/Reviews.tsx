@@ -1,10 +1,11 @@
-import { type Translations } from '@/lib/translations';
+import { type Lang, type Translations } from '@/lib/translations';
 import { REVIEWS } from '@/lib/reviews';
 import { GOOGLE_PROFILE_URL } from '@/lib/site';
 import Reveal from './Reveal';
 
 interface Props {
   translations: Translations;
+  lang: Lang;
 }
 
 const Stars = () => (
@@ -18,7 +19,7 @@ const Stars = () => (
 );
 
 // Real client reviews (see src/lib/reviews.ts). Renders nothing until at least one is added.
-export default function Reviews({ translations: t }: Props) {
+export default function Reviews({ translations: t, lang }: Props) {
   if (REVIEWS.length === 0) return null;
   const r = t.reviews;
 
@@ -37,13 +38,16 @@ export default function Reviews({ translations: t }: Props) {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {REVIEWS.map((review, i) => (
-            <Reveal key={review.name + i} delay={i * 80}>
+            <Reveal key={review.name.en} delay={i * 80}>
               <figure className="h-full card rounded-2xl p-6 flex flex-col gap-4">
                 <Stars />
-                <blockquote className="text-base text-foreground/90 leading-relaxed">“{review.text}”</blockquote>
+                <blockquote className="text-base text-foreground/90 leading-relaxed whitespace-pre-line">
+                  “{review.text[lang]}”
+                </blockquote>
+                {review.original !== lang && <p className="text-xs text-muted -mt-2">{r.translatedNote}</p>}
                 <figcaption className="mt-auto text-sm">
-                  <span className="font-semibold text-foreground">{review.name}</span>
-                  {review.business && <span className="text-muted"> · {review.business}</span>}
+                  <span className="font-semibold text-foreground">{review.name[lang]}</span>
+                  {review.business && <span className="text-muted"> · {review.business[lang]}</span>}
                 </figcaption>
               </figure>
             </Reveal>

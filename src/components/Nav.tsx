@@ -56,11 +56,11 @@ export default function Nav({ translations: t, lang }: Props) {
       <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5">
         {/* EnBee mark — desktop only */}
         <img
-          src="/logo.svg"
+          src="/mark.svg"
           alt="EnBee"
-          width={40}
-          height={40}
-          className={`hidden md:block w-10 h-10 shrink-0 rounded-[0.6rem] ring-1 ${onDark ? 'ring-white/25' : 'ring-white/15'}`}
+          width={44}
+          height={50}
+          className="hidden md:block w-11 h-[50px] shrink-0"
         />
         <span className="flex flex-col items-start">
           <span

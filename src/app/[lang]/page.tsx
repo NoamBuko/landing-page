@@ -105,7 +105,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Hero translations={tr} />
         {/* Proof first: the real client site comes right after the hero, then what the package includes */}
         <Work translations={tr} />
-        <Reviews translations={tr} />
+        <Reviews translations={tr} lang={locale} />
         <Services translations={tr} />
         <Pricing translations={tr} />
         <HowItWorks translations={tr} />

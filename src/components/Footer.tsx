@@ -13,7 +13,7 @@ export default function Footer({ translations: t }: Props) {
   const linkClass = 'text-sm text-muted hover:text-foreground transition-colors';
 
   return (
-    <footer className="pt-12 pb-24 sm:pb-10 px-[5vw] border-t border-border">
+    <footer className="pt-12 pb-24 sm:pb-10 px-[5vw] border-t border-border bg-[#080d18]">
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-8 mb-10">
           {/* Brand */}
@@ -22,14 +22,14 @@ export default function Footer({ translations: t }: Props) {
               className="text-base font-bold text-foreground tracking-tight mb-1"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Noam Bukobza
+              En<span className="text-honey-deep">Bee</span>
             </p>
             <p className="text-sm text-muted">{f.tagline}</p>
           </div>
 
           {/* Contact */}
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--color-accent)' }}>
+            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--color-accent-ink)' }}>
               {f.contactHeading}
             </p>
             <ul className="flex flex-col gap-2">

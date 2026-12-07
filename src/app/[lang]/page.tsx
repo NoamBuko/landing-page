@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation';
 import { t, type Lang } from '@/lib/translations';
-import { SITE_URL, PROFILES } from '@/lib/site';
+import { SITE_URL, PROFILES, GOOGLE_PROFILE_URL } from '@/lib/site';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import HowItWorks from '@/components/HowItWorks';
 import Services from '@/components/Services';
+import Pricing from '@/components/Pricing';
+import Reviews from '@/components/Reviews';
 import Work from '@/components/Work';
 import About from '@/components/About';
 import FAQ from '@/components/FAQ';
@@ -36,54 +38,48 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
     ...(email ? { email } : {}),
     ...(phone ? { telephone: `+${phone}` } : {}),
   };
-  const sameAs = PROFILES.length > 0 ? { sameAs: PROFILES } : {};
+  const sameAs = { sameAs: [GOOGLE_PROFILE_URL, ...PROFILES] };
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person`,
-        name: locale === 'he' ? 'נועם בוקובזה' : 'Noam Bukobza',
-        jobTitle: locale === 'he' ? 'מפתח אתרים' : 'Web Developer',
-        description: tr.meta.description,
-        url,
-        image: `${SITE_URL}/noam-v3.jpg`,
-        address,
-        ...contact,
-        ...sameAs,
-      },
-      {
         '@type': 'ProfessionalService',
         '@id': `${SITE_URL}/#business`,
-        name: 'Noam Bukobza',
+        name: 'EnBee',
         description: tr.meta.description,
         url,
-        image: `${SITE_URL}/noam-v3.jpg`,
+        logo: `${SITE_URL}/logo.svg`,
+        image: `${SITE_URL}/logo.svg`,
+        // Service-area business: the base matches the Google Business Profile,
+        // customers come from all of Israel.
         address,
-        geo: { '@type': 'GeoCoordinates', latitude: 31.7497, longitude: 34.9886 },
-        areaServed: [
-          { '@type': 'City', name: locale === 'he' ? 'בית שמש' : 'Beit Shemesh' },
-          { '@type': 'Country', name: locale === 'he' ? 'ישראל' : 'Israel' },
-        ],
+        areaServed: { '@type': 'Country', name: locale === 'he' ? 'ישראל' : 'Israel' },
         availableLanguage: ['en', 'he'],
-        // One package at one price: website + Google Business Profile + basic SEO.
+        // One package: website + Google Business Profile + basic SEO.
+        // Launch price until 31.12.2026; after that, set price back to 3000 and drop priceValidUntil.
         makesOffer: {
           '@type': 'Offer',
-          price: 3000,
+          price: 2500,
           priceCurrency: 'ILS',
+          priceValidUntil: '2026-12-31',
+          priceSpecification: {
+            '@type': 'PriceSpecification',
+            price: 2500,
+            priceCurrency: 'ILS',
+            valueAddedTaxIncluded: true,
+          },
           itemOffered: {
             '@type': 'Service',
             name:
               locale === 'he'
                 ? 'בניית אתר לעסק, פרופיל עסקי בגוגל וקידום בסיסי'
                 : 'Business website, Google Business Profile setup and basic SEO',
-            serviceType: locale === 'he' ? 'בניית אתרים לעסקים' : 'Small business website design',
+            serviceType: locale === 'he' ? 'בניית אתרים לעסקים' : 'Business website design',
             description: tr.services.items.map((it) => it.title).join(' · '),
             areaServed: { '@type': 'Country', name: locale === 'he' ? 'ישראל' : 'Israel' },
           },
         },
-        founder: { '@id': `${SITE_URL}/#person` },
         ...contact,
         ...sameAs,
       },
@@ -107,8 +103,11 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Nav translations={tr} lang={locale} />
       <main>
         <Hero translations={tr} />
-        <Services translations={tr} />
+        {/* Proof first: the real client site comes right after the hero, then what the package includes */}
         <Work translations={tr} />
+        <Reviews translations={tr} />
+        <Services translations={tr} />
+        <Pricing translations={tr} />
         <HowItWorks translations={tr} />
         <About translations={tr} />
         <FAQ translations={tr} />

@@ -36,13 +36,10 @@ export default function Services({ translations: t }: Props) {
   const s = t.services;
 
   return (
-    <section id="services" className="pt-4 sm:pt-6 pb-4 px-[5vw]">
+    <section id="services" className="relative py-24 sm:py-28 px-[5vw]">
       <div className="max-w-5xl mx-auto">
         <Reveal>
-          <p
-            className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: 'var(--color-accent)' }}
-          >
+          <p className="section-label text-xs font-semibold uppercase tracking-widest mb-4">
             {s.label}
           </p>
           <h2
@@ -56,10 +53,9 @@ export default function Services({ translations: t }: Props) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {s.items.map((item, i) => (
             <Reveal key={item.icon} delay={i * 100}>
-              <div className="h-full rounded-2xl border border-border bg-white p-6 sm:p-7">
+              <div className="h-full card card-hover rounded-2xl p-6 sm:p-7">
                 <div
-                  className="w-11 h-11 rounded-xl flex items-center justify-center mb-5"
-                  style={{ backgroundColor: 'var(--color-accent-light)', color: 'var(--color-accent)' }}
+                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-honey/10 text-honey ring-1 ring-honey/25"
                 >
                   <svg
                     width="22"
@@ -88,7 +84,9 @@ export default function Services({ translations: t }: Props) {
         </div>
 
         <Reveal delay={300}>
-          <p className="mt-8 text-base font-semibold text-foreground text-center">{s.note}</p>
+          <p className="mt-10 mx-auto w-fit px-5 py-2.5 rounded-full border border-honey/30 bg-honey/[0.07] text-sm sm:text-base font-semibold text-foreground text-center">
+            {s.note}
+          </p>
         </Reveal>
       </div>
     </section>

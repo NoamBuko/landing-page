@@ -9,7 +9,7 @@ interface Props {
 }
 
 const CheckIcon = () => (
-  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0 mt-0.5" style={{ color: 'var(--color-accent)' }}>
+  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden className="shrink-0 mt-0.5" style={{ color: 'var(--color-accent-ink)' }}>
     <path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -19,13 +19,10 @@ export default function Work({ translations: t }: Props) {
   const f = w.featured;
 
   return (
-    <section id="work" className="pt-16 sm:pt-20 pb-20 sm:pb-24 px-[5vw]">
+    <section id="work" className="relative py-24 sm:py-28 px-[5vw] bg-surface-2 border-y border-border">
       <div className="max-w-6xl mx-auto">
         <Reveal>
-          <p
-            className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: 'var(--color-accent)' }}
-          >
+          <p className="section-label text-xs font-semibold uppercase tracking-widest mb-4">
             {w.label}
           </p>
           <h2
@@ -38,7 +35,7 @@ export default function Work({ translations: t }: Props) {
 
         {/* Featured project: AirCor. Recording of the desktop home page, with the two service pages on phones. */}
         <Reveal delay={100}>
-          <div className="rounded-3xl border border-border bg-white p-6 sm:p-10">
+          <div className="card rounded-3xl p-6 sm:p-10">
             <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-10 lg:gap-12 items-center">
               <div>
                 <h3
@@ -62,7 +59,7 @@ export default function Work({ translations: t }: Props) {
                   href={f.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold text-hero-dark transition-opacity hover:opacity-90"
                   style={{ backgroundColor: 'var(--color-accent)' }}
                 >
                   {f.liveCta}
@@ -76,7 +73,7 @@ export default function Work({ translations: t }: Props) {
                         href={page.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-medium text-foreground underline underline-offset-4 decoration-border hover:decoration-current"
+                        className="font-medium text-foreground underline underline-offset-4 decoration-honey/40 hover:decoration-honey"
                       >
                         {page.label}
                       </a>
@@ -87,11 +84,11 @@ export default function Work({ translations: t }: Props) {
 
               {/* Visuals come first on mobile, beside the text on desktop */}
               <div className="order-first lg:order-none relative pb-[14%]" dir="ltr">
-                <div className="w-[86%] rounded-xl overflow-hidden bg-hero-dark ring-1 ring-border shadow-2xl shadow-black/20">
-                  <div className="flex items-center gap-1.5 h-6 px-3 bg-[var(--color-border)]/60">
-                    <span className="w-2 h-2 rounded-full bg-foreground/15" />
-                    <span className="w-2 h-2 rounded-full bg-foreground/15" />
-                    <span className="w-2 h-2 rounded-full bg-foreground/15" />
+                <div className="w-[86%] rounded-xl overflow-hidden bg-hero-dark ring-1 ring-white/10 shadow-2xl shadow-black/50">
+                  <div className="flex items-center gap-1.5 h-6 px-3 bg-white/[0.06]">
+                    <span className="w-2 h-2 rounded-full bg-white/20" />
+                    <span className="w-2 h-2 rounded-full bg-white/20" />
+                    <span className="w-2 h-2 rounded-full bg-white/20" />
                   </div>
                   <div className="relative aspect-[1600/836]">
                     <LoopVideo
@@ -122,7 +119,7 @@ export default function Work({ translations: t }: Props) {
 
         {/* Bigger projects: Pri Hadar */}
         <Reveal delay={120}>
-          <div className="mt-16 rounded-3xl bg-[var(--color-accent-light)]/50 border border-border p-6 sm:p-10">
+          <div className="relative isolate overflow-hidden mt-8 card rounded-3xl p-6 sm:p-10">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,22rem)] gap-8 items-center">
               <div>
                 <h3
@@ -136,13 +133,13 @@ export default function Work({ translations: t }: Props) {
                   href={w.more.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-hero-dark transition-opacity hover:opacity-90"
                   style={{ backgroundColor: 'var(--color-accent)' }}
                 >
                   {w.more.liveCta}
                 </a>
               </div>
-              <div className="relative aspect-[16/9] rounded-xl overflow-hidden ring-1 ring-border shadow-xl bg-white">
+              <div className="relative aspect-[16/9] rounded-xl overflow-hidden ring-1 ring-white/10 shadow-2xl shadow-black/50 bg-white">
                 <Image
                   src="/work/dashboard.png"
                   alt={w.more.shotAlt}

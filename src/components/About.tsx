@@ -6,46 +6,41 @@ interface Props {
   translations: Translations;
 }
 
+// The team behind EnBee: first names, roles and one line each, so clients know who they'll talk to.
 export default function About({ translations: t }: Props) {
   const ab = t.about;
 
   return (
-    <section id="about" className="py-24 px-[5vw] bg-black">
-      <div className="max-w-5xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-10 lg:gap-14 items-center">
+    <section id="about" className="relative py-20 sm:py-24 px-[5vw] bg-surface-2 border-y border-border">
+      <div className="max-w-4xl mx-auto">
+        <Reveal>
+          <p className="section-label text-xs font-semibold uppercase tracking-widest mb-4 w-full justify-center">
+            {ab.label}
+          </p>
+          <p className="text-base sm:text-lg text-muted leading-relaxed text-center max-w-xl mx-auto mb-10">
+            {ab.intro}
+          </p>
+        </Reveal>
 
-          {/* Col 1: image */}
-          <Reveal>
-            <Image
-              src="/noam-v3.jpg"
-              alt="Noam Bukobza"
-              width={400}
-              height={400}
-              className="rounded-full w-44 sm:w-56 lg:w-72 mx-auto lg:mx-0"
-            />
-          </Reveal>
-
-          {/* Col 2: label + greeting + bio */}
-          <Reveal delay={80}>
-            <p
-              className="text-sm font-semibold uppercase tracking-widest mb-4 text-center lg:text-start"
-              style={{ color: 'var(--color-accent)' }}
-            >
-              {ab.label}
-            </p>
-            <h2
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.05] tracking-tight mb-5 text-center lg:text-start"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              {ab.greeting}
-            </h2>
-            <p
-              className="text-lg sm:text-xl lg:text-2xl font-medium text-white/85 leading-relaxed text-center lg:text-start"
-            >
-              {ab.bio}
-            </p>
-          </Reveal>
-
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          {ab.members.map((m, i) => (
+            <Reveal key={m.name} delay={i * 100}>
+              <div className="h-full card rounded-2xl p-6 sm:p-7 flex flex-col items-center text-center">
+                <Image
+                  src={m.photo}
+                  alt={m.name}
+                  width={200}
+                  height={200}
+                  className="rounded-full w-24 sm:w-28 ring-2 ring-honey/70 ring-offset-4 ring-offset-surface mb-5"
+                />
+                <h3 className="text-2xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                  {m.name}
+                </h3>
+                <p className="text-sm font-medium text-honey mt-1 mb-3">{m.role}</p>
+                <p className="text-base text-muted leading-relaxed">{m.bio}</p>
+              </div>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

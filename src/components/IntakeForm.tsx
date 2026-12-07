@@ -23,7 +23,7 @@ const fieldsByName = new Map(intakeFields.map((f) => [f.name, f]));
 const otherName = (name: string) => `${name}__other`;
 
 const inputBase =
-  'w-full px-4 py-3.5 rounded-xl border bg-white text-base text-foreground placeholder:text-muted/50 transition-[border-color,box-shadow] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15';
+  'w-full px-4 py-3.5 rounded-xl border bg-surface text-base text-foreground placeholder:text-muted/50 transition-[border-color,box-shadow] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15';
 const inputClass = (invalid: boolean) =>
   `${inputBase} ${invalid ? 'border-red-400 ring-4 ring-red-500/10' : 'border-border hover:border-muted/40'}`;
 
@@ -117,10 +117,10 @@ function Indicator({ type }: { type: 'radio' | 'checkbox' }) {
   return (
     <span
       aria-hidden
-      className={`grid place-items-center shrink-0 w-5 h-5 border-2 border-border bg-white transition-colors group-has-[:checked]:border-accent group-has-[:checked]:bg-accent ${type === 'radio' ? 'rounded-full' : 'rounded-md'}`}
+      className={`grid place-items-center shrink-0 w-5 h-5 border-2 border-border bg-surface transition-colors group-has-[:checked]:border-accent group-has-[:checked]:bg-accent ${type === 'radio' ? 'rounded-full' : 'rounded-md'}`}
     >
       {type === 'radio' ? (
-        <span className="w-2 h-2 rounded-full bg-white scale-0 transition-transform group-has-[:checked]:scale-100" />
+        <span className="w-2 h-2 rounded-full bg-hero-dark scale-0 transition-transform group-has-[:checked]:scale-100" />
       ) : (
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" className="opacity-0 transition-opacity group-has-[:checked]:opacity-100">
           <path d="M2.5 6.2 5 8.5l4.5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -131,7 +131,7 @@ function Indicator({ type }: { type: 'radio' | 'checkbox' }) {
 }
 
 const optionClass =
-  'group relative flex items-center gap-3 min-h-[3.25rem] px-4 py-3 rounded-xl border border-border bg-white text-[0.95rem] text-foreground cursor-pointer select-none transition-[border-color,background-color,box-shadow] hover:border-accent/50 has-[:checked]:border-accent has-[:checked]:bg-accent-light has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20';
+  'group relative flex items-center gap-3 min-h-[3.25rem] px-4 py-3 rounded-xl border border-border bg-surface text-[0.95rem] text-foreground cursor-pointer select-none transition-[border-color,background-color,box-shadow] hover:border-accent/50 has-[:checked]:border-accent has-[:checked]:bg-accent-light has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-accent/20';
 
 function ChoiceInput({ field, lang, c, error }: { field: ChoiceField; lang: Lang; c: Copy; error?: string }) {
   const [otherChecked, setOtherChecked] = useState(false);
@@ -289,7 +289,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
 
   const done = state === 'success';
   const cardClass =
-    'scroll-mt-6 rounded-3xl bg-white border border-border shadow-[0_24px_60px_-32px_rgb(16_41_31/0.3)]';
+    'scroll-mt-6 rounded-3xl bg-surface border border-border shadow-[0_24px_60px_-32px_rgb(0_0_0/0.5)]';
 
   const card = done ? (
     <div ref={topRef} className={`${cardClass} p-8 sm:p-12 text-center`}>
@@ -306,7 +306,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
         href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(c.whatsappMessage)}`}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[0.95rem] font-semibold text-white bg-accent transition-opacity hover:opacity-90"
+        className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full text-[0.95rem] font-semibold text-hero-dark bg-accent transition-opacity hover:opacity-90"
       >
         <WhatsAppIcon />
         {c.successCta}
@@ -316,7 +316,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
     <div ref={topRef} className={cardClass}>
       <div className="px-6 sm:px-10 pt-7 sm:pt-9">
         <div className="flex items-center justify-between gap-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">{c.stepOf(step + 1, total)}</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-ink">{c.stepOf(step + 1, total)}</p>
           <p className="text-xs text-muted lg:hidden">{c.duration}</p>
         </div>
         {/* On desktop the side panel shows progress, so the bar is mobile only. */}
@@ -377,7 +377,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
           <button
             type="submit"
             disabled={state === 'loading'}
-            className="ms-auto inline-flex items-center justify-center gap-2 flex-1 sm:flex-none px-8 py-3.5 rounded-full text-[0.95rem] font-semibold text-white bg-accent transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="ms-auto inline-flex items-center justify-center gap-2 flex-1 sm:flex-none px-8 py-3.5 rounded-full text-[0.95rem] font-semibold text-hero-dark bg-accent transition-opacity hover:opacity-90 disabled:opacity-60"
           >
             {state === 'loading' ? c.sending : isLast ? c.submit : c.next}
             {state !== 'loading' && <Arrow />}
@@ -389,13 +389,13 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
 
   return (
     <div className="grid gap-5 lg:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start">
-      <aside className="relative isolate overflow-hidden rounded-3xl bg-hero-dark text-white p-7 sm:p-10 lg:sticky lg:top-6">
+      <aside className="relative isolate overflow-hidden rounded-3xl bg-surface-2 ring-1 ring-border text-white p-7 sm:p-10 lg:sticky lg:top-6">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-          <div className="hero-dots absolute inset-0" />
+          <div className="honeycomb absolute inset-0" />
           <div className="hero-glow absolute left-1/2 -top-1/4 h-[28rem] w-[36rem] -translate-x-1/2" />
         </div>
 
-        <p className="font-semibold tracking-[0.22em] uppercase mb-4 text-mint text-xs">{c.eyebrow}</p>
+        <p className="font-semibold tracking-[0.22em] uppercase mb-4 text-honey text-xs">{c.eyebrow}</p>
         <h1
           className="font-bold tracking-tight mb-4"
           style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.75rem, 1.35rem + 1.6vw, 2.6rem)', lineHeight: 1.15 }}
@@ -413,7 +413,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
               <>
                 <span
                   className={`grid place-items-center shrink-0 w-9 h-9 rounded-full text-sm font-bold transition-colors ${
-                    complete ? 'bg-mint text-hero-dark' : current ? 'bg-white text-hero-dark' : 'ring-1 ring-white/25 text-white/50'
+                    complete ? 'bg-honey text-hero-dark' : current ? 'bg-white text-hero-dark' : 'ring-1 ring-white/25 text-white/50'
                   }`}
                 >
                   {complete ? (
@@ -430,12 +430,12 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
                 </span>
               </>
             );
-            const rowClass = `flex items-center gap-4 w-full p-3 -mx-3 rounded-2xl transition-colors ${current ? 'bg-white/[0.07]' : ''}`;
+            const rowClass = `flex items-center gap-4 w-full p-3 -mx-3 rounded-2xl transition-colors ${current ? 'bg-surface/[0.07]' : ''}`;
             return (
               <li key={s.title.en} aria-current={current ? 'step' : undefined}>
                 {/* Finished steps can be reopened; going forward still runs validation. */}
                 {complete && !done ? (
-                  <button type="button" onClick={() => goTo(i)} className={`${rowClass} hover:bg-white/[0.05]`}>
+                  <button type="button" onClick={() => goTo(i)} className={`${rowClass} hover:bg-surface/[0.05]`}>
                     {content}
                   </button>
                 ) : (
@@ -446,8 +446,8 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
           })}
         </ol>
 
-        <div className="mt-8 lg:mt-10 flex items-start gap-3 p-4 rounded-2xl bg-white/[0.06] ring-1 ring-white/10 text-sm text-white/80 leading-relaxed">
-          <span className="text-mint mt-0.5">
+        <div className="mt-8 lg:mt-10 flex items-start gap-3 p-4 rounded-2xl bg-surface/[0.06] ring-1 ring-white/10 text-sm text-white/80 leading-relaxed">
+          <span className="text-honey mt-0.5">
             <WhatsAppIcon />
           </span>
           <span>

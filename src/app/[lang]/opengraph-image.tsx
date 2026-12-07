@@ -2,7 +2,7 @@ import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-export const alt = 'Noam Bukobza — Websites & Google Business';
+export const alt = 'EnBee — Websites & Google Business';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -11,7 +11,7 @@ export function generateStaticParams() {
 }
 
 // On-brand share card reproducing the site's nav brand lockup at full
-// resolution: the green "NB" monogram + "Noam Bukobza" / "WEBSITES & GOOGLE".
+// resolution: the EnBee mark (public/logo.svg) + "EnBee" / "WEBSITES & GOOGLE".
 // Uses the site's own fonts — Space Grotesk (display) for the name and DM Sans
 // for the subtitle. Kept in Latin so it renders without a Hebrew font, while
 // the per-locale og:title/description carry the language.
@@ -31,26 +31,27 @@ export default async function Image() {
           alignItems: 'center',
           justifyContent: 'center',
           gap: '44px',
-          background: '#f9f8f6',
+          background: '#f7f4ec',
         }}
       >
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            width: '160px',
-            height: '160px',
-            borderRadius: '40px',
-            background: '#2d6a4f',
-            color: '#ffffff',
-            fontFamily: 'Space Grotesk',
-            fontSize: '82px',
-            fontWeight: 700,
-          }}
-        >
-          NB
-        </div>
+        <svg width="160" height="160" viewBox="0 0 40 40">
+          <rect width="40" height="40" rx="10" ry="10" fill="#0b1220" />
+          <path
+            d="M20 8.6 29.9 14.3V25.7L20 31.4 10.1 25.7V14.3Z"
+            fill="#f5b82e"
+            stroke="#f5b82e"
+            strokeWidth="1.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M13.6 23.6 18 19.2 21 21.7 26.1 16.6M22.9 16.6H26.1V19.8"
+            fill="none"
+            stroke="#0b1220"
+            strokeWidth="2.3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div
@@ -59,11 +60,11 @@ export default async function Image() {
               fontFamily: 'Space Grotesk',
               fontSize: '96px',
               fontWeight: 700,
-              color: '#111210',
+              color: '#0b1220',
               lineHeight: 1.1,
             }}
           >
-            Noam Bukobza
+            En<span style={{ color: '#b47a00' }}>Bee</span>
           </div>
           <div
             style={{
@@ -71,7 +72,7 @@ export default async function Image() {
               fontFamily: 'DM Sans',
               fontSize: '40px',
               letterSpacing: '8px',
-              color: '#2d6a4f',
+              color: '#b47a00',
               fontWeight: 500,
             }}
           >

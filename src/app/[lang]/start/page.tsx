@@ -42,16 +42,16 @@ export default async function StartPage({ params }: { params: Promise<{ lang: st
           <Link href={`/${lang}`} className="inline-flex items-center gap-2.5">
             <img src="/logo.svg" alt="" width={40} height={40} className="w-10 h-10 shrink-0 rounded-[0.6rem]" />
             <span className="flex flex-col items-start">
-              <span className="text-base font-bold leading-tight tracking-tight text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
-                Noam Bukobza
+              <span className="text-lg font-bold leading-tight tracking-tight text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
+                En<span className="text-honey-deep">Bee</span>
               </span>
-              <span className="text-xs font-medium uppercase tracking-widest text-accent">{c.brandTag}</span>
+              <span className="text-xs font-medium uppercase tracking-widest text-accent-ink">{c.brandTag}</span>
             </span>
           </Link>
           <Link
             href={`/${otherLang}/start`}
             hrefLang={otherLang}
-            className="text-sm font-medium text-foreground px-4 py-2 rounded-full border border-border bg-white transition-colors hover:border-accent"
+            className="text-sm font-medium text-foreground px-4 py-2 rounded-full border border-border bg-surface transition-colors hover:border-accent"
           >
             {c.switchLabel}
           </Link>

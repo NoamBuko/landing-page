@@ -12,10 +12,7 @@ export default function FAQ({ translations: t }: Props) {
     <section id="faq" className="py-24 px-[5vw]">
       <div className="max-w-3xl mx-auto">
         <Reveal>
-          <p
-            className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: 'var(--color-accent)' }}
-          >
+          <p className="section-label text-xs font-semibold uppercase tracking-widest mb-4">
             {f.label}
           </p>
           <h2
@@ -32,14 +29,13 @@ export default function FAQ({ translations: t }: Props) {
               <details className="group border-b border-border py-5">
                 <summary className="flex items-center justify-between gap-4 cursor-pointer list-none">
                   <span
-                    className="text-base sm:text-lg font-semibold text-foreground"
+                    className="text-base sm:text-lg font-semibold text-foreground transition-colors group-open:text-honey group-hover:text-honey"
                     style={{ fontFamily: 'var(--font-display)' }}
                   >
                     {item.q}
                   </span>
                   <span
-                    className="shrink-0 transition-transform duration-200 group-open:rotate-45"
-                    style={{ color: 'var(--color-accent)' }}
+                    className="shrink-0 grid place-items-center w-8 h-8 rounded-full border border-border text-honey transition-transform duration-200 group-open:rotate-45 group-open:border-honey/50"
                     aria-hidden
                   >
                     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">

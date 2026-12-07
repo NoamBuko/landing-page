@@ -61,28 +61,33 @@ export default function Contact({ translations: t, lang }: Props) {
   };
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl border border-border bg-white text-base text-foreground placeholder:text-muted/60 focus:outline-none focus:border-accent transition-colors';
+    'w-full px-4 py-3 rounded-xl border border-border bg-background text-base text-foreground placeholder:text-muted/60 focus:outline-none focus:border-honey focus:ring-4 focus:ring-honey/15 transition-colors';
   const labelClass = 'block text-xs font-medium text-foreground mb-1.5';
 
   return (
-    <section id="contact" className="py-24 px-[5vw]">
-      <div className="max-w-xl mx-auto">
+    <section id="contact" className="relative isolate overflow-hidden py-24 sm:py-28 px-[5vw] bg-honey">
+      {/* The one honey section on the page: navy honeycomb texture, navy heading, navy form card */}
+      <div aria-hidden className="honeycomb honeycomb-navy absolute inset-0 -z-10" />
 
-        <Reveal>
+      <Reveal>
+        <div className="max-w-2xl mx-auto text-center mb-10 text-hero-dark">
           <p
-            className="text-xs font-semibold uppercase tracking-widest mb-3"
-            style={{ color: 'var(--color-accent)' }}
+            className="section-label text-xs font-bold uppercase tracking-widest mb-4"
+            style={{ color: 'var(--color-hero-dark)' }}
           >
             {ct.label}
           </p>
           <h2
-            className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-4"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-4"
             style={{ fontFamily: 'var(--font-display)' }}
           >
             {ct.h2}
           </h2>
-          <p className="text-muted leading-relaxed mb-8">{ct.sub}</p>
-        </Reveal>
+          <p className="text-lg text-hero-dark/75 leading-relaxed">{ct.sub}</p>
+        </div>
+      </Reveal>
+
+      <div className="card max-w-2xl mx-auto rounded-3xl p-6 sm:p-10 shadow-[0_30px_80px_-30px_rgb(11_18_32/0.6)]">
 
         <Reveal delay={80}>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-6">
@@ -90,7 +95,7 @@ export default function Contact({ translations: t, lang }: Props) {
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(ct.whatsappMessage)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 text-sm font-semibold px-5 py-3 rounded-full text-white transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-2.5 text-sm font-semibold px-5 py-3 rounded-full text-hero-dark transition-opacity hover:opacity-90"
               style={{ backgroundColor: 'var(--color-accent)' }}
             >
               <WhatsAppIcon />
@@ -125,7 +130,7 @@ export default function Contact({ translations: t, lang }: Props) {
                 style={{ backgroundColor: 'var(--color-accent)' }}
               >
                 <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
-                  <path d="M4 11l5 5 9-9" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M4 11l5 5 9-9" stroke="#0b1220" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <h3
@@ -198,7 +203,7 @@ export default function Contact({ translations: t, lang }: Props) {
                 <button
                   type="submit"
                   disabled={state === 'loading'}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                  className="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-semibold text-hero-dark transition-opacity hover:opacity-90 disabled:opacity-60"
                   style={{ backgroundColor: 'var(--color-accent)' }}
                 >
                   {state === 'loading' ? '...' : ct.submitBtn}
@@ -216,7 +221,7 @@ export default function Contact({ translations: t, lang }: Props) {
               <a
                 href={`mailto:${EMAIL}`}
                 className="font-medium underline underline-offset-4 transition-opacity hover:opacity-80"
-                style={{ color: 'var(--color-accent)' }}
+                style={{ color: 'var(--color-accent-ink)' }}
               >
                 {EMAIL}
               </a>

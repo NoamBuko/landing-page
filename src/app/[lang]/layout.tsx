@@ -22,7 +22,7 @@ function toLocale(lang: string): Lang | null {
 }
 
 export function generateStaticParams() {
-  return [{ lang: 'en' }, { lang: 'he' }];
+  return [{ lang: 'he' }, { lang: 'en' }];
 }
 
 export async function generateMetadata({
@@ -42,13 +42,13 @@ export async function generateMetadata({
     description: m.description,
     alternates: {
       canonical: `/${locale}`,
-      languages: { en: '/en', he: '/he', 'x-default': '/en' },
+      languages: { he: '/he', en: '/en', 'x-default': '/he' },
     },
     openGraph: {
       title: m.title,
       description: m.description,
       url: `/${locale}`,
-      siteName: 'Noam Bukobza',
+      siteName: 'EnBee',
       locale: locale === 'he' ? 'he_IL' : 'en_US',
       type: 'website',
     },

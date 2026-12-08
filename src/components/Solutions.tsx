@@ -29,7 +29,7 @@ export default function Solutions({ translations: t }: Props) {
   const s = t.solutions;
 
   return (
-    <section id="solutions" className="relative isolate overflow-hidden py-24 sm:py-28 px-[5vw] bg-surface-2 border-y border-border">
+    <section id="solutions" className="relative isolate overflow-hidden py-20 sm:py-28 px-[5vw] bg-surface-2 border-y border-border">
       <div aria-hidden className="honey-glow absolute -z-10 end-[-10rem] top-10 w-[36rem] h-[28rem]" />
       <div className="max-w-5xl mx-auto">
         <Reveal>
@@ -40,27 +40,27 @@ export default function Solutions({ translations: t }: Props) {
           >
             {s.h2}
           </h2>
-          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-12">{s.sub}</p>
+          <p className="text-base sm:text-lg text-muted leading-relaxed max-w-2xl mb-8 sm:mb-12">{s.sub}</p>
         </Reveal>
 
         {/* What we build */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
           {s.groups.map((group, gi) => (
             <Reveal key={group.title} delay={gi * 100} className="h-full">
-              <div className="h-full card rounded-3xl p-7 sm:p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <HexIcon name={GROUP_ICONS[gi] ?? 'sparkle'} size={48} />
+              <div className="h-full card rounded-3xl p-5 sm:p-8">
+                <div className="flex items-center gap-3 mb-4 sm:mb-6">
+                  <HexIcon name={GROUP_ICONS[gi] ?? 'sparkle'} size={40} />
                   <h3 className="text-xl font-bold text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
                     {group.title}
                   </h3>
                 </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
+                <ul className="grid grid-cols-2 gap-x-4 sm:gap-x-6 gap-y-4 sm:gap-y-5">
                   {group.items.map((item) => (
-                    <li key={item.title} className="flex gap-3">
-                      <span aria-hidden className="hex shrink-0 w-2.5 h-3 mt-2 bg-honey" />
+                    <li key={item.title} className="flex gap-2 sm:gap-3">
+                      <span aria-hidden className="hex shrink-0 w-2 h-2.5 mt-[0.45rem] bg-honey" />
                       <div>
-                        <p className="font-semibold text-foreground leading-snug">{item.title}</p>
-                        <p className="text-sm text-muted leading-relaxed mt-1">{item.desc}</p>
+                        <p className="text-sm sm:text-base font-semibold text-foreground leading-snug">{item.title}</p>
+                        <p className="text-xs sm:text-sm text-muted leading-relaxed mt-0.5 sm:mt-1">{item.desc}</p>
                       </div>
                     </li>
                   ))}
@@ -72,8 +72,8 @@ export default function Solutions({ translations: t }: Props) {
 
         {/* Case study: Pri Hadar */}
         <Reveal>
-          <div className="mt-5 card rounded-3xl p-7 sm:p-10 overflow-hidden">
-            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 lg:gap-12 items-center">
+          <div className="mt-4 sm:mt-5 card rounded-3xl p-5 sm:p-10 overflow-hidden">
+            <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-6 lg:gap-12 items-center">
               <div>
                 <span className="hex-dot inline-block px-3 py-1 rounded-full border border-border text-xs font-medium text-muted mb-4">
                   {s.caseLabel}
@@ -87,7 +87,7 @@ export default function Solutions({ translations: t }: Props) {
                 <p className="text-sm text-honey font-medium mt-1 mb-4">{s.caseTagline}</p>
                 <p className="text-base text-foreground/85 leading-relaxed">{s.caseDesc}</p>
 
-                <figure className="mt-6 ps-4 border-s-2 border-honey">
+                <figure className="mt-4 sm:mt-6 ps-4 border-s-2 border-honey">
                   <blockquote className="text-lg font-semibold text-foreground leading-snug">“{s.caseQuote}”</blockquote>
                   <figcaption className="text-sm text-muted mt-1.5">
                     {s.caseQuoteBy}
@@ -99,25 +99,25 @@ export default function Solutions({ translations: t }: Props) {
                   href={s.caseUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 mt-7 text-sm font-semibold text-honey hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2 mt-4 sm:mt-7 text-sm font-semibold text-honey hover:underline underline-offset-4"
                 >
                   {s.caseLive}
                 </a>
               </div>
 
-              {/* Dashboard in front, calendar behind */}
-              <div className="relative pb-[24%]" dir="ltr">
+              {/* Phones: just the dashboard. Larger screens: dashboard in front, calendar behind */}
+              <div className="relative sm:pb-[24%]" dir="ltr">
                 <BrowserShot
                   src="/work/calendar.png"
                   alt={s.calendarAlt}
                   sizes="(min-width: 1024px) 32rem, 80vw"
-                  className="w-[82%] ms-auto opacity-90"
+                  className="hidden sm:block w-[82%] ms-auto opacity-90"
                 />
                 <BrowserShot
                   src="/work/dashboard.png"
                   alt={s.dashboardAlt}
-                  sizes="(min-width: 1024px) 32rem, 80vw"
-                  className="absolute bottom-0 left-0 w-[82%]"
+                  sizes="(min-width: 1024px) 32rem, 90vw"
+                  className="sm:absolute sm:bottom-0 sm:left-0 sm:w-[82%]"
                 />
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function Solutions({ translations: t }: Props) {
         </Reveal>
 
         <Reveal>
-          <div className="mt-12 flex flex-col items-center text-center">
+          <div className="mt-8 sm:mt-12 flex flex-col items-center text-center">
             <a
               href="#contact"
               className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-base font-semibold bg-honey text-hero-dark transition-opacity hover:opacity-90"

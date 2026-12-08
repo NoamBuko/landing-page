@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { t, type Lang } from '@/lib/translations';
-import { SITE_URL, PROFILES, GOOGLE_PROFILE_URL } from '@/lib/site';
+import { SITE_URL, PROFILES, GOOGLE_PROFILE_URL, EMAIL } from '@/lib/site';
 import Nav from '@/components/Nav';
 import Hero from '@/components/Hero';
 import HowItWorks from '@/components/HowItWorks';
@@ -25,7 +25,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const tr = t[locale];
 
   const phone = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-  const email = process.env.NEXT_PUBLIC_EMAIL;
+  const email = EMAIL;
   const url = `${SITE_URL}/${locale}`;
 
   const address = {

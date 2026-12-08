@@ -1,12 +1,11 @@
 import { type Translations } from '@/lib/translations';
-import { PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 interface Props {
   translations: Translations;
 }
 
 const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER;
-const EMAIL = process.env.NEXT_PUBLIC_EMAIL;
 
 export default function Footer({ translations: t }: Props) {
   const f = t.footer;

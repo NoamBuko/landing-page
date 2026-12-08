@@ -68,7 +68,7 @@ export const t = {
         priceNote: 'one-time payment, VAT included',
         until: 'Launch price until 31.12.2026',
         items: [
-          'A fast website, built for mobile',
+          'A fast, responsive website that looks great on every screen size',
           'Your Google Business profile, set up or improved',
           'Basic SEO, so Google understands your site',
           'Domain and hosting included for the first year',
@@ -315,7 +315,7 @@ export const t = {
         priceNote: 'תשלום חד-פעמי, כולל מע״מ',
         until: 'מחיר השקה עד 31.12.2026',
         items: [
-          'אתר מהיר שבנוי קודם כל לנייד',
+          'אתר מהיר ורספונסיבי שנראה מעולה בכל גודל מסך',
           'הקמה או שיפור של הפרופיל העסקי בגוגל',
           'קידום בסיסי, כדי שגוגל יבין את האתר',
           'דומיין ואחסון כלולים בשנה הראשונה',

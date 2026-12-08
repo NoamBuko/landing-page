@@ -33,3 +33,10 @@ export const PHONE_TEL = PHONE_INTL ? `+${PHONE_INTL}` : undefined;
 export const PHONE_DISPLAY = PHONE_INTL
   ? PHONE_INTL.replace(/^972(\d{2})(\d{3})(\d{4})$/, '0$1-$2-$3')
   : undefined;
+
+// Contact email (contact section, footer, JSON-LD). Only an @enbee.co.il
+// address is shown, so the old noambukobza.com address stays hidden until
+// NEXT_PUBLIC_EMAIL is switched to the new domain.
+const EMAIL_RAW = process.env.NEXT_PUBLIC_EMAIL;
+
+export const EMAIL = EMAIL_RAW?.toLowerCase().endsWith('@enbee.co.il') ? EMAIL_RAW : undefined;

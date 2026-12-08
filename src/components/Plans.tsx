@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { type Translations } from '@/lib/translations';
 import Reveal from './Reveal';
 
@@ -12,19 +12,60 @@ const CheckIcon = ({ className = 'text-honey' }: { className?: string }) => (
 );
 
 // The optional monthly plans (Basic / Pro / Max) with a monthly / yearly switch. Pro is the highlighted one.
+// Wide screens: three cards side by side. Smaller screens: a swipeable row that opens on Pro,
+// with Basic / Pro / Max tabs above it that follow the swipe.
 export default function Plans({ plans: p }: { plans: PlansCopy }) {
   const [yearly, setYearly] = useState(false);
+  const proIndex = Math.max(
+    0,
+    p.tiers.findIndex((tier) => tier.id === 'pro'),
+  );
+  const [active, setActive] = useState(proIndex);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  // How far (in px) a card's center is from the row's center
+  const offsetOf = (i: number) => {
+    const row = rowRef.current;
+    const card = cardRefs.current[i];
+    if (!row || !card) return 0;
+    const r = row.getBoundingClientRect();
+    const c = card.getBoundingClientRect();
+    return c.left + c.width / 2 - (r.left + r.width / 2);
+  };
+
+  const scrollToCard = (i: number, behavior: ScrollBehavior = 'smooth') => {
+    rowRef.current?.scrollBy({ left: offsetOf(i), behavior });
+  };
+
+  // When the row scrolls (only on smaller screens), start on Pro
+  useEffect(() => {
+    const row = rowRef.current;
+    if (row && row.scrollWidth > row.clientWidth + 1) scrollToCard(proIndex, 'instant');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Keep the tabs in step with the card nearest the center
+  const onRowScroll = () => {
+    let best = 0;
+    let bestDist = Infinity;
+    p.tiers.forEach((_, i) => {
+      const d = Math.abs(offsetOf(i));
+      if (d < bestDist) {
+        bestDist = d;
+        best = i;
+      }
+    });
+    setActive(best);
+  };
 
   return (
     <div className="mt-20 sm:mt-24">
       <Reveal>
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-8 lg:mb-10">
           <div className="max-w-2xl">
             <p className="section-label text-xs font-semibold uppercase tracking-widest mb-3">{p.label}</p>
-            <h3
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
+            <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground mb-3" style={{ fontFamily: 'var(--font-display)' }}>
               {p.h3}
             </h3>
             <p className="text-base text-muted leading-relaxed">{p.sub}</p>
@@ -73,16 +114,42 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
         </div>
       </Reveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch max-w-xl mx-auto lg:max-w-none">
-        {p.tiers.map((tier, i) => {
-          const featured = tier.id === 'pro';
-          return (
-            <Reveal key={tier.id} delay={i * 90} className="h-full">
+      <Reveal>
+        {/* Plan tabs: smaller screens only, follow the swipe */}
+        <div className="lg:hidden flex justify-center gap-2 mb-2" role="tablist" aria-label={p.label}>
+          {p.tiers.map((tier, i) => (
+            <button
+              key={tier.id}
+              type="button"
+              role="tab"
+              aria-selected={active === i}
+              onClick={() => scrollToCard(i)}
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
+                active === i ? 'bg-honey text-hero-dark' : 'border border-border text-muted hover:text-foreground'
+              }`}
+            >
+              {tier.id === 'pro' ? '★ ' : ''}
+              {tier.name}
+            </button>
+          ))}
+        </div>
+
+        {/* The cards: a swipeable row on smaller screens, three columns on wide screens */}
+        <div
+          ref={rowRef}
+          onScroll={onRowScroll}
+          className="no-scrollbar flex lg:grid lg:grid-cols-3 gap-4 lg:gap-6 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory -mx-[5vw] px-[5vw] lg:mx-0 lg:px-0 pt-5 pb-6 lg:pb-0"
+        >
+          {p.tiers.map((tier, i) => {
+            const featured = tier.id === 'pro';
+            return (
               <div
-                className={`relative h-full flex flex-col rounded-3xl p-7 sm:p-8 ${
-                  featured
-                    ? 'bg-surface ring-2 ring-honey shadow-2xl shadow-honey/15'
-                    : 'card card-hover'
+                key={tier.id}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className={`relative shrink-0 w-[82%] sm:w-[46%] lg:w-auto snap-center flex flex-col rounded-3xl p-6 sm:p-8 ${
+                  featured ? 'bg-surface ring-2 ring-honey shadow-2xl shadow-honey/15' : 'card card-hover'
                 }`}
               >
                 {featured && (
@@ -108,10 +175,7 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
 
                   <div className="mt-5 pb-6 border-b border-border">
                     <div key={yearly ? 'y' : 'm'} className="price-swap flex items-baseline gap-2">
-                      <span
-                        className="text-4xl sm:text-5xl font-bold text-white tracking-tight"
-                        style={{ fontFamily: 'var(--font-display)' }}
-                      >
+                      <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
                         {yearly ? tier.yearly : tier.monthly}
                       </span>
                       <span className="text-base text-muted">{yearly ? p.perYear : p.perMonth}</span>
@@ -134,22 +198,20 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
                   <a
                     href="#contact"
                     className={`mt-auto w-full inline-flex items-center justify-center px-6 py-3 rounded-full text-[0.95rem] font-semibold transition-colors ${
-                      featured
-                        ? 'bg-honey text-hero-dark hover:opacity-90'
-                        : 'border border-border text-foreground hover:border-honey/60 hover:text-honey'
+                      featured ? 'bg-honey text-hero-dark hover:opacity-90' : 'border border-border text-foreground hover:border-honey/60 hover:text-honey'
                     }`}
                   >
                     {tier.cta}
                   </a>
                 </div>
               </div>
-            </Reveal>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      </Reveal>
 
       <Reveal>
-        <div className="mt-10 flex flex-col items-center text-center gap-4">
+        <div className="mt-6 lg:mt-10 flex flex-col items-center text-center gap-4">
           <ul className="flex flex-wrap justify-center gap-2.5">
             {p.perks.map((perk) => (
               <li

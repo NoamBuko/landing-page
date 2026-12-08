@@ -242,3 +242,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .price-swap { animation: none; }
 }
+
+/* Hide the scrollbar on swipeable rows (they still scroll) */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

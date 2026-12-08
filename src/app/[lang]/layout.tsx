@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { DM_Sans, Space_Grotesk } from 'next/font/google';
+import { DM_Sans, Heebo, Space_Grotesk } from 'next/font/google';
 import '../globals.css';
 import { t, type Lang } from '@/lib/translations';
 import { SITE_URL } from '@/lib/site';
@@ -14,6 +14,14 @@ const dmSans = DM_Sans({
 const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+// Heebo: Hebrew letters only. DM Sans and Space Grotesk have no Hebrew, so the browser
+// falls through to Heebo for Hebrew text instead of each device's own system font.
+const heebo = Heebo({
+  subsets: ['hebrew'],
+  variable: '--font-heebo',
   display: 'swap',
 });
 
@@ -75,7 +83,7 @@ export default async function LangLayout({
     <html
       lang={locale}
       dir={t[locale].dir}
-      className={`${dmSans.variable} ${spaceGrotesk.variable}`}
+      className={`${dmSans.variable} ${spaceGrotesk.variable} ${heebo.variable}`}
     >
       <body>{children}</body>
     </html>

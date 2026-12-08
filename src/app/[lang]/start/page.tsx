@@ -42,7 +42,7 @@ export default async function StartPage({ params }: { params: Promise<{ lang: st
           <Link href={`/${lang}`} className="inline-flex items-center gap-2.5">
             <img src="/logo.svg" alt="" width={40} height={40} className="w-10 h-10 shrink-0 rounded-[0.6rem]" />
             <span className="flex flex-col items-start">
-              <span className="text-lg font-bold leading-tight tracking-tight text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
+              <span className="text-lg font-bold leading-tight tracking-tight text-foreground" style={{ fontFamily: 'var(--font-brand)' }}>
                 En<span className="text-honey-deep">Bee</span>
               </span>
               <span className="text-xs font-medium uppercase tracking-widest text-accent-ink">{c.brandTag}</span>

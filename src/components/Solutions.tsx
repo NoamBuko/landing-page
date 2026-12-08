@@ -1,41 +1,19 @@
 import Image from 'next/image';
 import { type Translations } from '@/lib/translations';
+import HexIcon, { type HexIconName } from './HexIcon';
 import Reveal from './Reveal';
 
 interface Props {
   translations: Translations;
 }
 
-const ICON_PROPS = {
-  width: 22,
-  height: 22,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.8,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-  'aria-hidden': true,
-};
-
-// Group icons: a sparkle (site upgrades) and a dashboard (systems)
-const GROUP_ICONS = [
-  <svg key="upgrade" {...ICON_PROPS}>
-    <path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" />
-    <path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" />
-  </svg>,
-  <svg key="system" {...ICON_PROPS}>
-    <rect x="3" y="3" width="7.5" height="9" rx="1.5" />
-    <rect x="13.5" y="3" width="7.5" height="5" rx="1.5" />
-    <rect x="13.5" y="11" width="7.5" height="10" rx="1.5" />
-    <rect x="3" y="15" width="7.5" height="6" rx="1.5" />
-  </svg>,
-];
+// One hexagon icon per group: site upgrades, then systems
+const GROUP_ICONS: HexIconName[] = ['sparkle', 'grid'];
 
 // A screenshot inside a simple browser window
 function BrowserShot({ src, alt, sizes, className = '' }: { src: string; alt: string; sizes: string; className?: string }) {
   return (
-    <div className={`rounded-xl overflow-hidden ring-1 ring-white/10 shadow-2xl shadow-black/60 bg-white ${className}`}>
+    <div className={`rounded-xl overflow-hidden ring-1 ring-foreground/10 shadow-2xl shadow-black/60 bg-white ${className}`}>
       <div className="flex items-center gap-1.5 h-6 px-3 bg-[#e8ebf0]" aria-hidden>
         <span className="w-2 h-2 rounded-full bg-[#ff5f57]" />
         <span className="w-2 h-2 rounded-full bg-[#febc2e]" />
@@ -71,9 +49,7 @@ export default function Solutions({ translations: t }: Props) {
             <Reveal key={group.title} delay={gi * 100} className="h-full">
               <div className="h-full card rounded-3xl p-7 sm:p-8">
                 <div className="flex items-center gap-3 mb-6">
-                  <span className="grid place-items-center w-11 h-11 rounded-2xl bg-honey/10 ring-1 ring-honey/30 text-honey">
-                    {GROUP_ICONS[gi]}
-                  </span>
+                  <HexIcon name={GROUP_ICONS[gi] ?? 'sparkle'} size={48} />
                   <h3 className="text-xl font-bold text-foreground" style={{ fontFamily: 'var(--font-display)' }}>
                     {group.title}
                   </h3>
@@ -99,7 +75,7 @@ export default function Solutions({ translations: t }: Props) {
           <div className="mt-5 card rounded-3xl p-7 sm:p-10 overflow-hidden">
             <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-10 lg:gap-12 items-center">
               <div>
-                <span className="inline-block px-3 py-1 rounded-full border border-border text-xs font-medium text-muted mb-4">
+                <span className="hex-dot inline-block px-3 py-1 rounded-full border border-border text-xs font-medium text-muted mb-4">
                   {s.caseLabel}
                 </span>
                 <h3

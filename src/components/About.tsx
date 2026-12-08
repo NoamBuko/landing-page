@@ -33,7 +33,7 @@ export default function About({ translations: t }: Props) {
                   height={200}
                   className="rounded-full w-24 sm:w-28 ring-2 ring-honey/70 ring-offset-4 ring-offset-surface mb-5"
                 />
-                <h3 className="text-2xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                <h3 className="text-2xl font-bold text-foreground tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
                   {m.name}
                 </h3>
                 <p className="text-sm font-medium text-honey mt-1 mb-3">{m.role}</p>

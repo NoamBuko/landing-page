@@ -9,7 +9,7 @@ interface Props {
 }
 
 const Stars = () => (
-  <div className="flex gap-0.5 text-[#fbbc04]" aria-label="5/5">
+  <div className="flex gap-0.5 text-honey" aria-label="5/5">
     {[0, 1, 2, 3, 4].map((i) => (
       <svg key={i} width="16" height="16" viewBox="0 0 20 20" aria-hidden>
         <path fill="currentColor" d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L10 14.85 4.75 17.6l1-5.8L1.5 7.7l5.9-.9z" />

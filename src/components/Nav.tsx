@@ -64,8 +64,8 @@ export default function Nav({ translations: t, lang }: Props) {
         />
         <span className="flex flex-col items-start">
           <span
-            className={`text-lg font-bold leading-tight tracking-tight whitespace-nowrap ${onDark ? 'text-white' : 'text-foreground'}`}
-            style={{ fontFamily: 'var(--font-display)' }}
+            className={`text-lg font-bold leading-tight tracking-tight whitespace-nowrap ${onDark ? 'text-foreground' : 'text-foreground'}`}
+            style={{ fontFamily: 'var(--font-brand)' }}
           >
             En<span className={onDark ? 'text-honey' : 'text-honey-deep'}>Bee</span>
           </span>
@@ -81,7 +81,7 @@ export default function Nav({ translations: t, lang }: Props) {
           <button
             key={link.id}
             onClick={() => scrollTo(link.id)}
-            className={`text-base font-medium whitespace-nowrap transition-colors ${onDark ? 'text-white/75 hover:text-white' : 'text-muted hover:text-foreground'}`}
+            className={`text-base font-medium whitespace-nowrap transition-colors ${onDark ? 'text-foreground/75 hover:text-foreground' : 'text-muted hover:text-foreground'}`}
           >
             {link.label}
           </button>
@@ -89,7 +89,7 @@ export default function Nav({ translations: t, lang }: Props) {
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => scrollTo('contact')}
-          className={`text-base font-medium whitespace-nowrap px-5 py-2.5 rounded-full transition-opacity hover:opacity-90 ${onDark ? 'bg-honey text-hero-dark' : 'bg-accent text-hero-dark'}`}
+          className="text-base font-medium whitespace-nowrap px-5 py-2.5 rounded-full border border-foreground/30 text-foreground transition-colors hover:border-honey hover:text-honey"
         >
           {t.nav.cta}
         </button>
@@ -100,7 +100,7 @@ export default function Nav({ translations: t, lang }: Props) {
         {PHONE_TEL && (
           <a
             href={`tel:${PHONE_TEL}`}
-            className={`p-2 rounded-full ${onDark ? 'bg-honey text-hero-dark' : 'bg-accent text-hero-dark'}`}
+            className="p-2 rounded-full border border-foreground/30 text-foreground transition-colors hover:border-honey hover:text-honey"
             aria-label={t.footer.callAria}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -111,7 +111,7 @@ export default function Nav({ translations: t, lang }: Props) {
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => setMenuOpen((o) => !o)}
-          className={`p-2 ${onDark ? 'text-white' : 'text-foreground'}`}
+          className={`p-2 ${onDark ? 'text-foreground' : 'text-foreground'}`}
           aria-label="Toggle menu"
         >
           {menuOpen ? (
@@ -160,7 +160,7 @@ function LangToggle({ lang, onDark }: { lang: Lang; onDark: boolean }) {
     <a
       href={isHe ? '/en' : '/he'}
       className={`flex items-center gap-1.5 px-2 xl:px-3 py-1.5 rounded-full border text-xs font-medium transition-colors ${
-        onDark ? 'border-white/25 text-white/80 hover:border-white hover:text-white' : 'border-border text-muted hover:border-accent hover:text-foreground'
+        onDark ? 'border-foreground/25 text-foreground/80 hover:border-foreground hover:text-foreground' : 'border-border text-muted hover:border-accent hover:text-foreground'
       }`}
       aria-label={isHe ? 'Switch to English' : 'עבור לעברית'}
     >

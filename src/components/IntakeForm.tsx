@@ -389,7 +389,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
 
   return (
     <div className="grid gap-5 lg:gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start">
-      <aside className="relative isolate overflow-hidden rounded-3xl bg-surface-2 ring-1 ring-border text-white p-7 sm:p-10 lg:sticky lg:top-6">
+      <aside className="relative isolate overflow-hidden rounded-3xl bg-surface-2 ring-1 ring-border text-foreground p-7 sm:p-10 lg:sticky lg:top-6">
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <div className="honeycomb absolute inset-0" />
           <div className="hero-glow absolute left-1/2 -top-1/4 h-[28rem] w-[36rem] -translate-x-1/2" />
@@ -402,7 +402,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
         >
           {c.h1}
         </h1>
-        <p className="text-white/75 leading-relaxed">{c.intro}</p>
+        <p className="text-foreground/75 leading-relaxed">{c.intro}</p>
 
         {/* Step list, desktop only: mobile uses the progress bar in the card. */}
         <ol className="hidden lg:block mt-10 space-y-2">
@@ -413,7 +413,7 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
               <>
                 <span
                   className={`grid place-items-center shrink-0 w-9 h-9 rounded-full text-sm font-bold transition-colors ${
-                    complete ? 'bg-honey text-hero-dark' : current ? 'bg-white text-hero-dark' : 'ring-1 ring-white/25 text-white/50'
+                    complete ? 'bg-honey text-hero-dark' : current ? 'bg-foreground text-hero-dark' : 'ring-1 ring-foreground/25 text-foreground/50'
                   }`}
                 >
                   {complete ? (
@@ -425,8 +425,8 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
                   )}
                 </span>
                 <span className="flex flex-col text-start">
-                  <span className={`font-semibold ${current || complete ? 'text-white' : 'text-white/50'}`}>{s.title[lang]}</span>
-                  <span className={`text-sm ${current ? 'text-white/70' : 'text-white/40'}`}>{s.sub[lang]}</span>
+                  <span className={`font-semibold ${current || complete ? 'text-foreground' : 'text-foreground/50'}`}>{s.title[lang]}</span>
+                  <span className={`text-sm ${current ? 'text-foreground/70' : 'text-foreground/40'}`}>{s.sub[lang]}</span>
                 </span>
               </>
             );
@@ -446,13 +446,13 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
           })}
         </ol>
 
-        <div className="mt-8 lg:mt-10 flex items-start gap-3 p-4 rounded-2xl bg-surface/[0.06] ring-1 ring-white/10 text-sm text-white/80 leading-relaxed">
+        <div className="mt-8 lg:mt-10 flex items-start gap-3 p-4 rounded-2xl bg-surface/[0.06] ring-1 ring-foreground/10 text-sm text-foreground/80 leading-relaxed">
           <span className="text-honey mt-0.5">
             <WhatsAppIcon />
           </span>
           <span>
             {c.introNote}
-            <span className="hidden lg:block text-white/50 mt-1">{c.duration}</span>
+            <span className="hidden lg:block text-foreground/50 mt-1">{c.duration}</span>
           </span>
         </div>
       </aside>

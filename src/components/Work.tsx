@@ -83,11 +83,11 @@ export default function Work({ translations: t }: Props) {
 
               {/* Visuals come first on mobile, beside the text on desktop */}
               <div className="order-first lg:order-none relative pb-[14%]" dir="ltr">
-                <div className="w-[86%] rounded-xl overflow-hidden bg-hero-dark ring-1 ring-white/10 shadow-2xl shadow-black/50">
-                  <div className="flex items-center gap-1.5 h-6 px-3 bg-white/[0.06]">
-                    <span className="w-2 h-2 rounded-full bg-white/20" />
-                    <span className="w-2 h-2 rounded-full bg-white/20" />
-                    <span className="w-2 h-2 rounded-full bg-white/20" />
+                <div className="w-[86%] rounded-xl overflow-hidden bg-hero-dark ring-1 ring-foreground/10 shadow-2xl shadow-black/50">
+                  <div className="flex items-center gap-1.5 h-6 px-3 bg-foreground/[0.06]">
+                    <span className="w-2 h-2 rounded-full bg-foreground/20" />
+                    <span className="w-2 h-2 rounded-full bg-foreground/20" />
+                    <span className="w-2 h-2 rounded-full bg-foreground/20" />
                   </div>
                   <div className="relative aspect-[1600/836]">
                     <LoopVideo

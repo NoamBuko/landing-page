@@ -1,34 +1,16 @@
 import { type Translations } from '@/lib/translations';
+import HexIcon, { type HexIconName } from './HexIcon';
 import Reveal from './Reveal';
 
 interface Props {
   translations: Translations;
 }
 
-// One icon per service card, picked by the `icon` key in translations.
-const ICONS: Record<string, React.ReactNode> = {
-  // A browser window
-  site: (
-    <>
-      <rect x="3" y="4" width="18" height="16" rx="2.5" />
-      <path d="M3 9h18" />
-      <path d="M6.5 6.5h.01M9 6.5h.01" />
-    </>
-  ),
-  // A map pin
-  maps: (
-    <>
-      <path d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z" />
-      <circle cx="12" cy="9.5" r="2.5" />
-    </>
-  ),
-  // A magnifying glass
-  seo: (
-    <>
-      <circle cx="10.5" cy="10.5" r="6.5" />
-      <path d="M20 20l-4.8-4.8" />
-    </>
-  ),
+// One hexagon icon per service card, picked by the `icon` key in translations.
+const ICONS: Record<string, HexIconName> = {
+  site: 'phone', // a mobile-first website
+  maps: 'pin', // the Google Business profile
+  seo: 'search', // basic SEO
 };
 
 // "What you get": the three things included in the package.
@@ -54,23 +36,7 @@ export default function Services({ translations: t }: Props) {
           {s.items.map((item, i) => (
             <Reveal key={item.icon} delay={i * 100}>
               <div className="h-full card card-hover rounded-2xl p-6 sm:p-7">
-                <div
-                  className="w-12 h-12 rounded-xl flex items-center justify-center mb-5 bg-honey/10 text-honey ring-1 ring-honey/25"
-                >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden
-                  >
-                    {ICONS[item.icon]}
-                  </svg>
-                </div>
+                <HexIcon name={ICONS[item.icon] ?? 'phone'} className="mb-5" />
                 <h3
                   className="text-lg font-semibold text-foreground mb-2"
                   style={{ fontFamily: 'var(--font-display)' }}
@@ -84,7 +50,7 @@ export default function Services({ translations: t }: Props) {
         </div>
 
         <Reveal delay={300}>
-          <p className="mt-10 mx-auto w-fit px-5 py-2.5 rounded-full border border-honey/30 bg-honey/[0.07] text-sm sm:text-base font-semibold text-foreground text-center">
+          <p className="hex-dot mt-10 mx-auto w-fit px-5 py-2.5 rounded-full border border-honey/30 bg-honey/[0.07] text-sm sm:text-base font-semibold text-foreground text-center">
             {s.note}
           </p>
         </Reveal>

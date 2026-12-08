@@ -34,7 +34,7 @@ export default function Pricing({ translations: t }: Props) {
         {/* The package */}
         <Reveal>
           <div className="relative rounded-3xl p-7 sm:p-10 bg-surface ring-2 ring-honey shadow-2xl shadow-honey/10 grid grid-cols-1 md:grid-cols-[1fr_1.1fr] gap-8 md:gap-12">
-            <span className="absolute -top-3.5 start-7 sm:start-10 px-3.5 py-1 rounded-full bg-honey text-hero-dark text-xs font-bold uppercase tracking-wider">
+            <span className="absolute -top-3.5 start-7 sm:start-10 px-3.5 py-1 rounded-full bg-honey text-hero-dark text-xs font-bold uppercase tracking-wider hex-dot-ink">
               {pk.badge}
             </span>
 
@@ -43,10 +43,10 @@ export default function Pricing({ translations: t }: Props) {
                 {pk.name}
               </h3>
               <div className="flex items-baseline gap-3 flex-wrap">
-                <span className="text-5xl sm:text-6xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                <span className="text-5xl sm:text-6xl font-bold text-foreground tracking-tight" style={{ fontFamily: 'var(--font-brand)' }}>
                   {pk.price}
                 </span>
-                <span className="text-xl font-semibold text-muted line-through decoration-2 decoration-honey/70">{pk.oldPrice}</span>
+                <span style={{ fontFamily: 'var(--font-brand)' }} className="text-xl font-semibold text-muted line-through decoration-2 decoration-honey/70">{pk.oldPrice}</span>
               </div>
               <p className="text-sm text-muted mt-1">{pk.priceNote}</p>
               <p className="text-sm text-honey font-medium mt-0.5">{pk.until}</p>

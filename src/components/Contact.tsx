@@ -129,7 +129,7 @@ export default function Contact({ translations: t, lang }: Props) {
                 style={{ backgroundColor: 'var(--color-accent)' }}
               >
                 <svg width="22" height="22" fill="none" viewBox="0 0 22 22">
-                  <path d="M4 11l5 5 9-9" stroke="#0b1220" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M4 11l5 5 9-9" stroke="var(--color-night)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
               <h3
@@ -202,8 +202,7 @@ export default function Contact({ translations: t, lang }: Props) {
                 <button
                   type="submit"
                   disabled={state === 'loading'}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-semibold text-hero-dark transition-opacity hover:opacity-90 disabled:opacity-60"
-                  style={{ backgroundColor: 'var(--color-accent)' }}
+                  className="w-full sm:w-auto px-6 py-3 rounded-full text-sm font-semibold bg-foreground text-hero-dark transition-opacity hover:opacity-90 disabled:opacity-60"
                 >
                   {state === 'loading' ? '...' : ct.submitBtn}
                 </button>

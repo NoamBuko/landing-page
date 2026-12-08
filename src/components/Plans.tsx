@@ -79,7 +79,7 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
           >
             <span
               aria-hidden
-              className={`absolute inset-y-1 start-1 w-[calc(50%-0.25rem)] rounded-full bg-honey shadow-lg shadow-honey/20 transition-transform duration-300 ease-out ${
+              className={`absolute inset-y-1 start-1 w-[calc(50%-0.25rem)] rounded-full bg-hive-raised ring-1 ring-honey/60 transition-transform duration-300 ease-out ${
                 yearly ? 'ltr:translate-x-full rtl:-translate-x-full' : ''
               }`}
             />
@@ -88,7 +88,7 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
               aria-pressed={!yearly}
               onClick={() => setYearly(false)}
               className={`relative z-10 py-2.5 rounded-full text-sm font-semibold transition-colors ${
-                yearly ? 'text-muted hover:text-foreground' : 'text-hero-dark'
+                yearly ? 'text-muted hover:text-foreground' : 'text-honey'
               }`}
             >
               {p.monthly}
@@ -98,13 +98,13 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
               aria-pressed={yearly}
               onClick={() => setYearly(true)}
               className={`relative z-10 py-2.5 rounded-full text-sm font-semibold transition-colors inline-flex items-center justify-center gap-1.5 ${
-                yearly ? 'text-hero-dark' : 'text-muted hover:text-foreground'
+                yearly ? 'text-honey' : 'text-muted hover:text-foreground'
               }`}
             >
               {p.yearly}
               <span
                 className={`px-1.5 py-0.5 rounded-full text-[0.65rem] font-bold leading-none transition-colors ${
-                  yearly ? 'bg-hero-dark/15 text-hero-dark' : 'bg-honey/15 text-honey'
+                  'bg-honey/15 text-honey'
                 }`}
               >
                 {p.yearlyBadge}
@@ -125,10 +125,9 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
               aria-selected={active === i}
               onClick={() => scrollToCard(i)}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
-                active === i ? 'bg-honey text-hero-dark' : 'border border-border text-muted hover:text-foreground'
-              }`}
+                active === i ? 'bg-hive-raised text-honey ring-1 ring-honey/60' : 'border border-border text-muted hover:text-foreground'
+              } ${tier.id === 'pro' ? 'hex-dot' : ''}`}
             >
-              {tier.id === 'pro' ? '★ ' : ''}
               {tier.name}
             </button>
           ))}
@@ -158,8 +157,8 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
                       aria-hidden
                       className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-b from-honey/[0.07] to-transparent to-50%"
                     />
-                    <span className="absolute -top-3.5 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 px-3.5 py-1 rounded-full bg-honey text-hero-dark text-xs font-bold uppercase tracking-wider whitespace-nowrap">
-                      ★ {p.recommended}
+                    <span className="absolute -top-3.5 start-1/2 ltr:-translate-x-1/2 rtl:translate-x-1/2 px-3.5 py-1 rounded-full bg-honey text-hero-dark text-xs font-bold uppercase tracking-wider whitespace-nowrap hex-dot-ink">
+                      {p.recommended}
                     </span>
                   </>
                 )}
@@ -175,7 +174,7 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
 
                   <div className="mt-5 pb-6 border-b border-border">
                     <div key={yearly ? 'y' : 'm'} className="price-swap flex items-baseline gap-2">
-                      <span className="text-4xl sm:text-5xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-display)' }}>
+                      <span className="text-4xl sm:text-5xl font-bold text-foreground tracking-tight" style={{ fontFamily: 'var(--font-brand)' }}>
                         {yearly ? tier.yearly : tier.monthly}
                       </span>
                       <span className="text-base text-muted">{yearly ? p.perYear : p.perMonth}</span>

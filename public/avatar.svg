@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="EnBee">
+  <circle cx="50" cy="50" r="50" fill="#f5b82e"/>
+  <!-- The mark, scaled to ~55% of the circle's width and centred -->
+  <g transform="translate(50 50) scale(2.5463) translate(-20 -20)">
+    <path d="M20 8.6 29.9 14.3V25.7L20 31.4 10.1 25.7V14.3Z" fill="#0b1220" stroke="#0b1220" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M13.6 23.6 18 19.2 21 21.7 26.1 16.6M22.9 16.6H26.1V19.8" fill="none" stroke="#f5b82e" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

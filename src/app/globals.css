@@ -6,21 +6,33 @@ button:not(:disabled),
 }
 
 @theme inline {
-  /* EnBee brand, dark: the logo's navy tile as the page, its honey hexagon as the accent */
-  --color-background: #0b1220;
-  --color-surface: #121b2e;      /* cards */
-  --color-surface-2: #0f1727;    /* alternate section bands */
-  --color-foreground: #f3f0e8;
-  --color-muted: #9aa3b5;
-  --color-border: #222d43;
-  --color-accent: #f5b82e;       /* buttons and fills: honey, with navy text */
-  --color-accent-ink: #f5b82e;   /* labels and small gold text */
-  --color-accent-light: #1d2333; /* soft tint for selected/success states */
-  --color-hero-dark: #0b1220;
-  --color-honey: #f5b82e;
-  --color-honey-deep: #f5b82e;
-  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-space-grotesk), system-ui, -apple-system, sans-serif;
+  /* EnBee brand palette (see the brand spec): the role tokens */
+  --color-night: #0b1220;        /* page background */
+  --color-hive: #121c30;         /* cards and surfaces */
+  --color-hive-raised: #1a2640;  /* icon fills, inputs */
+  --color-honey: #f5b82e;        /* the main action and highlights */
+  --color-wax: #f3f0e8;          /* main text, light backgrounds */
+  --color-wax-muted: #c9c4b8;    /* secondary text */
+  --color-amber: #8a5a00;        /* honey-coloured text on light backgrounds */
+  --color-line: #2a3550;         /* borders */
+
+  /* The names the components use, mapped onto the roles above */
+  --color-background: var(--color-night);
+  --color-surface: var(--color-hive);
+  --color-surface-2: color-mix(in srgb, var(--color-night) 55%, var(--color-hive)); /* alternate section bands */
+  --color-foreground: var(--color-wax);
+  --color-muted: var(--color-wax-muted);
+  --color-border: var(--color-line);
+  --color-accent: var(--color-honey);
+  --color-accent-ink: var(--color-honey);
+  --color-accent-light: var(--color-hive-raised);
+  --color-hero-dark: var(--color-night);
+  --color-honey-deep: var(--color-honey);
+
+  /* Fonts: "brand" is Space Grotesk, for the EnBee wordmark, numbers and prices */
+  --font-sans: var(--font-dm-sans), var(--font-heebo), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-heebo), system-ui, -apple-system, sans-serif;
+  --font-brand: var(--font-space-grotesk), var(--font-heebo), system-ui, sans-serif;
 }
 
 html {
@@ -249,4 +261,21 @@ body {
 }
 .no-scrollbar::-webkit-scrollbar {
   display: none;
+}
+
+/* A small solid hexagon before chip and label text (the logo's shape as a bullet).
+   .hex-dot is honey; .hex-dot-ink takes the text colour, for chips on a honey background. */
+.hex-dot::before,
+.hex-dot-ink::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 13px;
+  margin-inline-end: 0.5em;
+  vertical-align: -1px;
+  background: var(--color-honey);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+.hex-dot-ink::before {
+  background: currentColor;
 }

@@ -12,7 +12,7 @@ const CheckIcon = () => (
 );
 
 const Star = () => (
-  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden className="text-[#fbbc04]">
+  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden className="text-honey">
     <path
       fill="currentColor"
       d="M10 1.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L10 14.85 4.75 17.6l1-5.8L1.5 7.7l5.9-.9z"
@@ -36,7 +36,7 @@ export default function Hero({ translations: t }: Props) {
 
       <div className="hero-in" style={{ animationDelay: '40ms' }}>
         <p
-          className="font-semibold tracking-[0.22em] uppercase mb-5 text-honey"
+          className="hex-dot font-semibold tracking-[0.22em] uppercase mb-5 text-honey"
           style={{ fontSize: 'clamp(0.7rem, min(0.6rem + 0.4vw, 0.4rem + 0.9vh), 1rem)' }}
         >
           {t.hero.eyebrow}
@@ -45,7 +45,7 @@ export default function Hero({ translations: t }: Props) {
 
       <div className="hero-in-solid" style={{ animationDelay: '80ms' }}>
         <h1
-          className="font-bold leading-[1.04] tracking-tight text-white text-balance mb-[max(1rem,2.5vh)] max-w-[24ch]"
+          className="font-bold leading-[1.04] tracking-tight text-foreground text-balance mb-[max(1rem,2.5vh)] max-w-[24ch]"
           style={{
             fontFamily: 'var(--font-display)',
             // As big as the screen allows: limited by both width and height, so the whole hero
@@ -60,7 +60,7 @@ export default function Hero({ translations: t }: Props) {
 
       <div className="hero-in" style={{ animationDelay: '140ms' }}>
         <p
-          className="text-white/75 leading-relaxed text-balance max-w-[38ch] sm:max-w-[48ch] mx-auto mb-[max(1.75rem,4vh)]"
+          className="text-foreground/75 leading-relaxed text-balance max-w-[38ch] sm:max-w-[48ch] mx-auto mb-[max(1.75rem,4vh)]"
           style={{ fontSize: 'clamp(1.05rem, min(0.9rem + 0.9vw, 0.5rem + 2.3vh), 1.9rem)' }}
         >
           {t.hero.sub}
@@ -77,7 +77,7 @@ export default function Hero({ translations: t }: Props) {
           </a>
           <a
             href="#work"
-            className="relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 lg:px-9 lg:py-4 rounded-full text-sm lg:text-lg font-semibold text-white border border-white/30 hover:border-white transition-colors"
+            className="relative w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 lg:px-9 lg:py-4 rounded-full text-sm lg:text-lg font-semibold text-foreground border border-foreground/30 hover:border-foreground transition-colors"
           >
             <span aria-hidden className="cta-comet" />
             {t.hero.cta2}
@@ -87,14 +87,14 @@ export default function Hero({ translations: t }: Props) {
 
       {/* One proof row: the Google rating first, then the checkmarks, split by thin dividers */}
       <div className="hero-in" style={{ animationDelay: '240ms' }}>
-        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-[max(1.5rem,3.5vh)] text-sm lg:text-base font-medium text-white/75">
+        <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-[max(1.5rem,3.5vh)] text-sm lg:text-base font-medium text-foreground/75">
           <li>
             <a
               href={GOOGLE_PROFILE_URL}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.hero.ratingLabel}
-              className="flex items-center gap-2 text-white/90 hover:text-white transition-colors"
+              className="flex items-center gap-2 text-foreground/90 hover:text-foreground transition-colors"
             >
               <span className="flex items-center gap-0.5" dir="ltr">
                 {[0, 1, 2, 3, 4].map((i) => (
@@ -106,7 +106,7 @@ export default function Hero({ translations: t }: Props) {
           </li>
           {t.hero.stats.map((stat) => (
             <li key={stat} className="flex items-center gap-5">
-              <span aria-hidden className="hidden sm:block w-px h-4 bg-white/20" />
+              <span aria-hidden className="hidden sm:block w-px h-4 bg-foreground/20" />
               <span className="flex items-center gap-1.5">
                 <CheckIcon />
                 {stat}
@@ -119,7 +119,7 @@ export default function Hero({ translations: t }: Props) {
       <a
         href="#work"
         aria-label={t.hero.scrollCue}
-        className="hidden md:flex [@media(max-height:640px)]:hidden absolute bottom-[max(1.25rem,3vh)] left-1/2 -translate-x-1/2 items-center justify-center w-11 h-11 rounded-full border border-white/25 text-white/70 hover:text-white hover:border-white/60 transition-colors"
+        className="hidden md:flex [@media(max-height:640px)]:hidden absolute bottom-[max(1.25rem,3vh)] left-1/2 -translate-x-1/2 items-center justify-center w-11 h-11 rounded-full border border-foreground/25 text-foreground/70 hover:text-foreground hover:border-foreground/60 transition-colors"
       >
         <svg className="scroll-cue" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
           <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

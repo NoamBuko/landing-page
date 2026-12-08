@@ -64,7 +64,7 @@ export default async function Image() {
               lineHeight: 1.1,
             }}
           >
-            En<span style={{ color: '#b47a00' }}>Bee</span>
+            En<span style={{ color: '#8a5a00' }}>Bee</span>
           </div>
           <div
             style={{
@@ -72,7 +72,7 @@ export default async function Image() {
               fontFamily: 'DM Sans',
               fontSize: '40px',
               letterSpacing: '8px',
-              color: '#b47a00',
+              color: '#8a5a00',
               fontWeight: 500,
             }}
           >

@@ -12,14 +12,14 @@ export default function Footer({ translations: t }: Props) {
   const linkClass = 'text-sm text-muted hover:text-foreground transition-colors';
 
   return (
-    <footer className="pt-12 pb-24 sm:pb-10 px-[5vw] border-t border-border bg-[#080d18]">
+    <footer className="pt-12 pb-24 sm:pb-10 px-[5vw] border-t border-border bg-background">
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-8 mb-10">
           {/* Brand */}
           <div>
             <p
               className="text-base font-bold text-foreground tracking-tight mb-1"
-              style={{ fontFamily: 'var(--font-display)' }}
+              style={{ fontFamily: 'var(--font-brand)' }}
             >
               En<span className="text-honey-deep">Bee</span>
             </p>

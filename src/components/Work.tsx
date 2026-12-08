@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { type Translations } from '@/lib/translations';
 import LoopVideo from './LoopVideo';
 import PhoneShot from './PhoneShot';
@@ -117,40 +116,6 @@ export default function Work({ translations: t }: Props) {
           </div>
         </Reveal>
 
-        {/* Bigger projects: Pri Hadar */}
-        <Reveal delay={120}>
-          <div className="relative isolate overflow-hidden mt-8 card rounded-3xl p-6 sm:p-10">
-            <div className="grid grid-cols-1 md:grid-cols-[1fr_minmax(0,22rem)] gap-8 items-center">
-              <div>
-                <h3
-                  className="text-2xl font-bold tracking-tight text-foreground mb-2"
-                  style={{ fontFamily: 'var(--font-display)' }}
-                >
-                  {w.more.h3}
-                </h3>
-                <p className="text-base text-muted leading-relaxed mb-6 max-w-md">{w.more.desc}</p>
-                <a
-                  href={w.more.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold text-hero-dark transition-opacity hover:opacity-90"
-                  style={{ backgroundColor: 'var(--color-accent)' }}
-                >
-                  {w.more.liveCta}
-                </a>
-              </div>
-              <div className="relative aspect-[16/9] rounded-xl overflow-hidden ring-1 ring-white/10 shadow-2xl shadow-black/50 bg-white">
-                <Image
-                  src="/work/dashboard.png"
-                  alt={w.more.shotAlt}
-                  fill
-                  sizes="(min-width: 768px) 22rem, 90vw"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

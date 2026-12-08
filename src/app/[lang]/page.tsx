@@ -6,6 +6,7 @@ import Hero from '@/components/Hero';
 import HowItWorks from '@/components/HowItWorks';
 import Services from '@/components/Services';
 import Pricing from '@/components/Pricing';
+import Solutions from '@/components/Solutions';
 import Reviews from '@/components/Reviews';
 import Work from '@/components/Work';
 import About from '@/components/About';
@@ -108,6 +109,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <Reviews translations={tr} lang={locale} />
         <Services translations={tr} />
         <Pricing translations={tr} />
+        <Solutions translations={tr} />
         <HowItWorks translations={tr} />
         <About translations={tr} />
         <FAQ translations={tr} />

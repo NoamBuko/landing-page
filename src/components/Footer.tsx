@@ -1,5 +1,5 @@
 import { type Translations } from '@/lib/translations';
-import { BUSINESS_ADDRESS, BUSINESS_ID, EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { BUSINESS_ID, EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 interface Props {
   translations: Translations;
@@ -77,7 +77,7 @@ export default function Footer({ translations: t }: Props) {
 
         <div className="flex items-center justify-between gap-4 flex-wrap pt-6 border-t border-border">
           <p className="text-xs text-muted">
-            {f.copyright} · {BUSINESS_ADDRESS[f.lang]}
+            {f.copyright}
             {BUSINESS_ID && ` · ${f.businessIdLabel} ${BUSINESS_ID}`}
           </p>
           <p className="text-xs text-muted">{f.location}</p>

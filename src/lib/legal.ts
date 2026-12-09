@@ -3,7 +3,6 @@
 import { type Lang } from './translations';
 import {
   ACCESSIBILITY_CONTACT,
-  BUSINESS_ADDRESS,
   BUSINESS_ID,
   BUSINESS_NAME,
   LEGAL_UPDATED,
@@ -40,11 +39,10 @@ export const LEGAL_COPY = {
 
 export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
   const he = lang === 'he';
-  const address = BUSINESS_ADDRESS[lang];
   const phone = PHONE_DISPLAY ?? '';
   const contactLine = he
-    ? `טלפון ווואטסאפ: ${phone}. כתובת: ${address}.`
-    : `Phone and WhatsApp: ${phone}. Address: ${address}.`;
+    ? `טלפון ווואטסאפ: ${phone}.`
+    : `Phone and WhatsApp: ${phone}.`;
   const idLine = BUSINESS_ID ? (he ? ` (עוסק מס׳ ${BUSINESS_ID})` : ` (business no. ${BUSINESS_ID})`) : '';
 
   if (page === 'accessibility') {
@@ -283,7 +281,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
     ? {
         title: 'תנאי שימוש ושירות',
         metaDescription: 'תנאי השימוש באתר EnBee והתנאים לשירותי בניית אתר, פרופיל עסקי בגוגל ומסלולי התחזוקה.',
-        intro: `האתר מופעל על ידי ${BUSINESS_NAME}${idLine}, ${address}. התנאים כתובים בלשון רבים ומתייחסים לכל המגדרים. השימוש באתר והזמנת שירות מאיתנו כפופים לתנאים אלה.`,
+        intro: `האתר מופעל על ידי ${BUSINESS_NAME}${idLine}. התנאים כתובים בלשון רבים ומתייחסים לכל המגדרים. השימוש באתר והזמנת שירות מאיתנו כפופים לתנאים אלה.`,
         sections: [
           {
             h: 'השירות',
@@ -368,7 +366,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
     : {
         title: 'Terms of service',
         metaDescription: "Terms of use for EnBee's site and terms for our website, Google Business profile and maintenance plan services.",
-        intro: `This site is run by ${BUSINESS_NAME}${idLine}, ${address}. Using this site and ordering a service from us are subject to these terms.`,
+        intro: `This site is run by ${BUSINESS_NAME}${idLine}. Using this site and ordering a service from us are subject to these terms.`,
         sections: [
           {
             h: 'The service',

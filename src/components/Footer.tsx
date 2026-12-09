@@ -1,5 +1,5 @@
 import { type Translations } from '@/lib/translations';
-import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
+import { BUSINESS_ADDRESS, BUSINESS_ID, EMAIL, PHONE_DISPLAY, PHONE_TEL } from '@/lib/site';
 
 interface Props {
   translations: Translations;
@@ -62,8 +62,24 @@ export default function Footer({ translations: t }: Props) {
           </div>
         </div>
 
+        {/* Legal pages */}
+        <nav aria-label={f.legalNav} className="mb-6">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {f.legal.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className={linkClass}>
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="flex items-center justify-between gap-4 flex-wrap pt-6 border-t border-border">
-          <p className="text-xs text-muted">{f.copyright}</p>
+          <p className="text-xs text-muted">
+            {f.copyright} · {BUSINESS_ADDRESS[f.lang]}
+            {BUSINESS_ID && ` · ${f.businessIdLabel} ${BUSINESS_ID}`}
+          </p>
           <p className="text-xs text-muted">{f.location}</p>
         </div>
       </div>

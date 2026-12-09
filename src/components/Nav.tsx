@@ -1,7 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { type Lang, type Translations } from '@/lib/translations';
-import { PHONE_TEL } from '@/lib/site';
 
 interface Props {
   translations: Translations;
@@ -54,14 +53,8 @@ export default function Nav({ translations: t, lang }: Props) {
     >
       {/* Logo */}
       <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2.5">
-        {/* EnBee mark — desktop only */}
-        <img
-          src="/mark.svg"
-          alt="EnBee"
-          width={44}
-          height={50}
-          className="hidden md:block w-11 h-[50px] shrink-0"
-        />
+        {/* EnBee mark: a little smaller on phones */}
+        <img src="/mark.svg" alt="EnBee" width={44} height={50} className="w-9 h-[41px] md:w-11 md:h-[50px] shrink-0" />
         <span className="flex flex-col items-start">
           <span
             className={`text-lg font-bold leading-tight tracking-tight whitespace-nowrap ${onDark ? 'text-foreground' : 'text-foreground'}`}
@@ -89,7 +82,7 @@ export default function Nav({ translations: t, lang }: Props) {
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => scrollTo('contact')}
-          className="text-base font-medium whitespace-nowrap px-5 py-2.5 rounded-full border border-foreground/30 text-foreground transition-colors hover:border-honey hover:text-honey"
+          className="text-base font-semibold whitespace-nowrap px-5 py-2.5 rounded-full bg-honey text-hero-dark transition-opacity hover:opacity-90"
         >
           {t.nav.cta}
         </button>
@@ -97,29 +90,20 @@ export default function Nav({ translations: t, lang }: Props) {
 
       {/* Mobile controls */}
       <div className="flex xl:hidden items-center gap-2">
-        {PHONE_TEL && (
-          <a
-            href={`tel:${PHONE_TEL}`}
-            className="p-2 rounded-full border border-foreground/30 text-foreground transition-colors hover:border-honey hover:text-honey"
-            aria-label={t.footer.callAria}
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-          </a>
-        )}
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => setMenuOpen((o) => !o)}
           className={`p-2 ${onDark ? 'text-foreground' : 'text-foreground'}`}
-          aria-label="Toggle menu"
+          aria-label={lang === 'he' ? 'תפריט' : 'Menu'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
         >
           {menuOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
           ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden>
               <path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
             </svg>
           )}
@@ -129,6 +113,7 @@ export default function Nav({ translations: t, lang }: Props) {
       {/* Mobile menu */}
       {menuOpen && (
         <div
+          id="mobile-menu"
           className={`absolute top-20 left-0 right-0 bg-background/95 backdrop-blur-xl border-b border-border py-4 flex flex-col items-start px-[5vw] gap-4 xl:hidden`}
         >
           {navLinks.map((link) => (
@@ -163,6 +148,8 @@ function LangToggle({ lang, onDark }: { lang: Lang; onDark: boolean }) {
         onDark ? 'border-foreground/25 text-foreground/80 hover:border-foreground hover:text-foreground' : 'border-border text-muted hover:border-accent hover:text-foreground'
       }`}
       aria-label={isHe ? 'Switch to English' : 'עבור לעברית'}
+      lang={isHe ? 'en' : 'he'}
+      hrefLang={isHe ? 'en' : 'he'}
     >
       <span className="text-lg xl:text-sm leading-none">{isHe ? '🇺🇸' : '🇮🇱'}</span>
       <span className="hidden xl:inline">{isHe ? 'EN' : 'עב'}</span>

@@ -58,7 +58,7 @@ export default async function StartPage({ params }: { params: Promise<{ lang: st
         </div>
       </header>
 
-      <main className="flex-1 px-4 sm:px-[5vw] pt-2 pb-16 sm:pb-24">
+      <main id="main" className="flex-1 px-4 sm:px-[5vw] pt-2 pb-16 sm:pb-24">
         <div className="max-w-6xl mx-auto">
           <IntakeForm lang={lang} />
         </div>

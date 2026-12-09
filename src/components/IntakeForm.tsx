@@ -23,7 +23,7 @@ const fieldsByName = new Map(intakeFields.map((f) => [f.name, f]));
 const otherName = (name: string) => `${name}__other`;
 
 const inputBase =
-  'w-full px-4 py-3.5 rounded-xl border bg-surface text-base text-foreground placeholder:text-muted/50 transition-[border-color,box-shadow] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15';
+  'w-full px-4 py-3.5 rounded-xl border bg-surface text-base text-foreground placeholder:text-muted/70 transition-[border-color,box-shadow] focus:outline-none focus:border-accent focus:ring-4 focus:ring-accent/15';
 const inputClass = (invalid: boolean) =>
   `${inputBase} ${invalid ? 'border-red-400 ring-4 ring-red-500/10' : 'border-border hover:border-muted/40'}`;
 
@@ -176,7 +176,7 @@ function ChoiceInput({ field, lang, c, error }: { field: ChoiceField; lang: Lang
                 name={otherName(field.name)}
                 aria-label={c.other}
                 placeholder={c.otherPlaceholder}
-                className="min-w-0 flex-1 bg-transparent text-base border-b border-accent/40 py-0.5 placeholder:text-muted/60 focus:outline-none focus:border-accent"
+                className="min-w-0 flex-1 bg-transparent text-base border-b border-accent/40 py-0.5 placeholder:text-muted/70 focus:outline-none focus:border-accent"
               />
             )}
           </label>
@@ -383,6 +383,14 @@ export default function IntakeForm({ lang }: { lang: Lang }) {
             {state !== 'loading' && <Arrow />}
           </button>
         </div>
+
+        {/* The notice the privacy law asks for where details are collected */}
+        <p className="mt-4 text-xs text-muted">
+          {c.privacyNote}{' '}
+          <a href={c.privacyHref} className="underline underline-offset-2 hover:text-foreground">
+            {c.privacyLink}
+          </a>
+        </p>
       </form>
     </div>
   );

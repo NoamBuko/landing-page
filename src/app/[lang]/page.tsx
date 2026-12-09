@@ -102,7 +102,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Nav translations={tr} lang={locale} />
-      <main>
+      <main id="main">
         <Hero translations={tr} />
         {/* Proof first: the real client site comes right after the hero, then what the package includes */}
         <Work translations={tr} />

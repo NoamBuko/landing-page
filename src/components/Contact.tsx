@@ -60,7 +60,7 @@ export default function Contact({ translations: t, lang }: Props) {
   };
 
   const inputClass =
-    'w-full px-4 py-3 rounded-xl border border-border bg-background text-base text-foreground placeholder:text-muted/60 focus:outline-none focus:border-honey focus:ring-4 focus:ring-honey/15 transition-colors';
+    'w-full px-4 py-3 rounded-xl border border-border bg-background text-base text-foreground placeholder:text-muted/70 focus:outline-none focus:border-honey focus:ring-4 focus:ring-honey/15 transition-colors';
   const labelClass = 'block text-xs font-medium text-foreground mb-1.5';
 
   return (
@@ -121,6 +121,7 @@ export default function Contact({ translations: t, lang }: Props) {
         <Reveal delay={140}>
           {state === 'success' ? (
             <div
+              role="status"
               className="p-8 rounded-2xl border text-center"
               style={{ borderColor: 'var(--color-accent-light)', backgroundColor: 'var(--color-accent-light)' }}
             >
@@ -195,7 +196,7 @@ export default function Contact({ translations: t, lang }: Props) {
               </div>
 
               {state === 'error' && (
-                <p className="text-sm text-red-500">{ct.errorMsg}</p>
+                <p role="alert" className="text-sm text-red-400">{ct.errorMsg}</p>
               )}
 
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 pt-1">
@@ -208,6 +209,14 @@ export default function Contact({ translations: t, lang }: Props) {
                 </button>
                 <p className="text-base font-medium text-muted">{ct.noCommit}</p>
               </div>
+
+              {/* The notice the privacy law asks for where details are collected */}
+              <p className="text-xs text-muted">
+                {ct.privacyNote}{' '}
+                <a href={ct.privacyHref} className="underline underline-offset-2 hover:text-foreground">
+                  {ct.privacyLink}
+                </a>
+              </p>
             </form>
           )}
         </Reveal>

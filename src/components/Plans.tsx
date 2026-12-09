@@ -116,13 +116,12 @@ export default function Plans({ plans: p }: { plans: PlansCopy }) {
 
       <Reveal>
         {/* Plan tabs: smaller screens only, follow the swipe */}
-        <div className="lg:hidden flex justify-center gap-2 mb-2" role="tablist" aria-label={p.label}>
+        <div className="lg:hidden flex justify-center gap-2 mb-2" role="group" aria-label={p.label}>
           {p.tiers.map((tier, i) => (
             <button
               key={tier.id}
               type="button"
-              role="tab"
-              aria-selected={active === i}
+              aria-pressed={active === i}
               onClick={() => scrollToCard(i)}
               className={`px-4 py-2 rounded-full text-sm font-semibold transition-colors ${
                 active === i ? 'bg-hive-raised text-honey ring-1 ring-honey/60' : 'border border-border text-muted hover:text-foreground'

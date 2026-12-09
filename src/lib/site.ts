@@ -40,3 +40,20 @@ export const PHONE_DISPLAY = PHONE_INTL
 const EMAIL_RAW = process.env.NEXT_PUBLIC_EMAIL;
 
 export const EMAIL = EMAIL_RAW?.toLowerCase().endsWith('@enbee.co.il') ? EMAIL_RAW : undefined;
+
+// Business details for the footer and the legal pages (privacy, terms, accessibility).
+export const BUSINESS_NAME = 'EnBee';
+
+export const BUSINESS_ADDRESS = {
+  he: 'שד׳ כרמי גת 6, קריית גת',
+  en: '6 Karmei Gat Blvd, Kiryat Gat',
+} as const;
+
+// The עוסק / company number. Shown in the footer and the terms once NEXT_PUBLIC_BUSINESS_ID is set.
+export const BUSINESS_ID = process.env.NEXT_PUBLIC_BUSINESS_ID || undefined;
+
+// The accessibility coordinator named in the accessibility statement.
+export const ACCESSIBILITY_CONTACT = { he: 'נועם', en: 'Noam' } as const;
+
+// The date the legal pages were last reviewed. Update it whenever their text changes.
+export const LEGAL_UPDATED = { he: 'דצמבר 2026', en: 'December 2026' } as const;

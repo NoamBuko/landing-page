@@ -4,6 +4,7 @@ import { DM_Sans, Heebo, Space_Grotesk } from 'next/font/google';
 import '../globals.css';
 import { t, type Lang } from '@/lib/translations';
 import { SITE_URL } from '@/lib/site';
+import { LEGAL_COPY } from '@/lib/legal';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -85,7 +86,16 @@ export default async function LangLayout({
       dir={t[locale].dir}
       className={`${dmSans.variable} ${spaceGrotesk.variable} ${heebo.variable}`}
     >
-      <body>{children}</body>
+      <body>
+        {/* Skip link: the first thing a keyboard user reaches on every page */}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-honey focus:text-hero-dark focus:font-semibold"
+        >
+          {LEGAL_COPY[locale].skip}
+        </a>
+        {children}
+      </body>
     </html>
   );
 }

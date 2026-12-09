@@ -296,7 +296,6 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             body: [
               {
                 list: [
-                  'כל המחירים באתר כוללים מע״מ.',
                   'מחיר ההשקה, 2,500₪ במקום 3,000₪, בתוקף עד 31.12.2026.',
                   'חצי מהתשלום בתחילת העבודה, והשאר כשהאתר עולה לאוויר.',
                 ],
@@ -382,7 +381,6 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             body: [
               {
                 list: [
-                  'All prices on the site include VAT.',
                   'The launch price, 2,500₪ instead of 3,000₪, is valid until 31.12.2026.',
                   'Half is paid when we start, and the rest when the site goes live.',
                 ],

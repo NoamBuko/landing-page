@@ -65,7 +65,7 @@ export const t = {
         name: 'Website + Google',
         oldPrice: '3,000₪',
         price: '2,500₪',
-        priceNote: 'one-time payment, VAT included',
+        priceNote: 'one-time payment',
         until: 'Launch price until 31.12.2026',
         items: [
           'A fast, responsive website that looks great on every screen size',
@@ -138,7 +138,7 @@ export const t = {
             ],
           },
         ],
-        perks: ['First month free on every plan', 'No commitment, cancel anytime', 'VAT included'],
+        perks: ['First month free on every plan', 'No commitment, cancel anytime'],
         smallChange:
           'A small change is text, photos, hours or prices, up to about 30 minutes. Unused changes don\'t carry over.',
         hostingOnly: "Don't want a plan? Keep just domain and hosting for 350₪ a year.",
@@ -262,7 +262,7 @@ export const t = {
       items: [
         {
           q: "How much does it cost?",
-          a: "Everything costs 3,000₪ including VAT, and during our launch it's 2,500₪ (until 31.12.2026): your website, your Google Business profile, basic SEO, and domain and hosting for the first year. It's a fixed price agreed before we start, so there are no surprises.",
+          a: "Everything costs 3,000₪, and during our launch it's 2,500₪ (until 31.12.2026): your website, your Google Business profile, basic SEO, and domain and hosting for the first year. It's a fixed price agreed before we start, so there are no surprises.",
         },
         {
           q: "How long does it take?",
@@ -400,7 +400,7 @@ export const t = {
         name: 'אתר + גוגל',
         oldPrice: '3,000₪',
         price: '2,500₪',
-        priceNote: 'תשלום חד-פעמי, כולל מע״מ',
+        priceNote: 'תשלום חד-פעמי',
         until: 'מחיר השקה עד 31.12.2026',
         items: [
           'אתר מהיר ורספונסיבי שנראה מעולה בכל גודל מסך',
@@ -473,7 +473,7 @@ export const t = {
             ],
           },
         ],
-        perks: ['החודש הראשון עלינו בכל מסלול', 'בלי התחייבות, מבטלים מתי שרוצים', 'המחירים כוללים מע״מ'],
+        perks: ['החודש הראשון עלינו בכל מסלול', 'בלי התחייבות, מבטלים מתי שרוצים'],
         smallChange:
           'שינוי קטן = טקסט, תמונות, שעות פתיחה או מחירים, עד כחצי שעה. שינויים שלא נוצלו לא עוברים לחודש הבא.',
         hostingOnly: 'לא רוצים מסלול? אפשר להשאיר רק דומיין ואחסון ב‑350₪ לשנה.',
@@ -597,7 +597,7 @@ export const t = {
       items: [
         {
           q: "כמה זה עולה?",
-          a: "הכל עולה 3,000₪ כולל מע״מ, ובמבצע ההשקה 2,500₪ (עד 31.12.2026): האתר, הפרופיל העסקי בגוגל, הקידום הבסיסי, ודומיין ואחסון לשנה הראשונה. זה מחיר סגור שמסכמים לפני שמתחילים, בלי הפתעות.",
+          a: "הכל עולה 3,000₪, ובמבצע ההשקה 2,500₪ (עד 31.12.2026): האתר, הפרופיל העסקי בגוגל, הקידום הבסיסי, ודומיין ואחסון לשנה הראשונה. זה מחיר סגור שמסכמים לפני שמתחילים, בלי הפתעות.",
         },
         {
           q: "כמה זמן זה לוקח?",

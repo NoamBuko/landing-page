@@ -68,7 +68,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             '@type': 'PriceSpecification',
             price: 2500,
             priceCurrency: 'ILS',
-            valueAddedTaxIncluded: true,
           },
           itemOffered: {
             '@type': 'Service',

@@ -294,7 +294,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             body: [
               {
                 list: [
-                  'מחיר ההשקה, 2,500₪ במקום 3,000₪, בתוקף עד 31.12.2026.',
+                  'מחיר ההשקה, 2,250₪ במקום 3,000₪, בתוקף עד 31.12.2026.',
                   'חצי מהתשלום בתחילת העבודה, והשאר כשהאתר עולה לאוויר.',
                 ],
               },
@@ -379,7 +379,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             body: [
               {
                 list: [
-                  'The launch price, 2,500₪ instead of 3,000₪, is valid until 31.12.2026.',
+                  'The launch price, 2,250₪ instead of 3,000₪, is valid until 31.12.2026.',
                   'Half is paid when we start, and the rest when the site goes live.',
                 ],
               },

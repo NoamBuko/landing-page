@@ -10,8 +10,8 @@ export const t = {
         'Get found on Google and get more calls. We build your website, set up your Google Business profile and handle the basic SEO, for one fixed price with no mandatory monthly fees. Live in 1–2 weeks, anywhere in Israel.',
     },
     launchBar: {
-      short: 'Launch offer: website + Google for 2,500₪',
-      full: 'Launch offer: 500₪ off. Website + Google for 2,500₪ instead of 3,000₪, until 31.12.2026',
+      short: 'Launch offer: 25% off website + Google',
+      full: 'Launch offer: 25% off. Website + Google for 2,250₪ instead of 3,000₪, until 31.12.2026',
       cta: 'Details',
     },
     nav: {
@@ -33,7 +33,7 @@ export const t = {
       scrollCue: 'Scroll down',
       rating: '5.0 on Google',
       ratingLabel: 'Rated 5 out of 5 on Google. See our reviews',
-      stats: ['2,500₪ launch price', 'Live in 1–2 weeks', 'No mandatory monthly fees'],
+      stats: ['2,250₪ launch price', 'Live in 1–2 weeks', 'No mandatory monthly fees'],
     },
     services: {
       label: 'What you get',
@@ -61,10 +61,10 @@ export const t = {
       label: 'Pricing',
       h2: 'One fixed price. No surprises.',
       package: {
-        badge: 'Launch offer',
+        badge: 'Launch offer · 25% off',
         name: 'Website + Google',
         oldPrice: '3,000₪',
-        price: '2,500₪',
+        price: '2,250₪',
         priceNote: 'one-time payment',
         until: 'Launch price until 31.12.2026',
         items: [
@@ -262,7 +262,7 @@ export const t = {
       items: [
         {
           q: "How much does it cost?",
-          a: "Everything costs 3,000₪, and during our launch it's 2,500₪ (until 31.12.2026): your website, your Google Business profile, basic SEO, and domain and hosting for the first year. It's a fixed price agreed before we start, so there are no surprises.",
+          a: "Everything costs 3,000₪, and during our launch it's 2,250₪ (until 31.12.2026): your website, your Google Business profile, basic SEO, and domain and hosting for the first year. It's a fixed price agreed before we start, so there are no surprises.",
         },
         {
           q: "How long does it take?",
@@ -345,8 +345,8 @@ export const t = {
         'שימצאו אתכם בגוגל ויתקשרו. אנחנו בונים לכם אתר, מקימים או משפרים את הפרופיל העסקי שלכם בגוגל ודואגים לקידום הבסיסי, במחיר קבוע ובלי תשלום חודשי חובה. באוויר תוך שבוע–שבועיים, בכל הארץ.',
     },
     launchBar: {
-      short: 'מבצע השקה: אתר + גוגל ב‑2,500₪',
-      full: 'מבצע השקה: 500₪ הנחה. אתר + גוגל ב‑2,500₪ במקום 3,000₪, עד 31.12.2026',
+      short: 'מבצע השקה: 25% הנחה על אתר + גוגל',
+      full: 'מבצע השקה: 25% הנחה. אתר + גוגל ב‑2,250₪ במקום 3,000₪, עד 31.12.2026',
       cta: 'לפרטים',
     },
     nav: {
@@ -368,7 +368,7 @@ export const t = {
       scrollCue: 'גללו למטה',
       rating: '5.0 בגוגל',
       ratingLabel: 'דירוג 5 מתוך 5 בגוגל. לביקורות שלנו',
-      stats: ['2,500₪ במבצע השקה', 'באוויר תוך שבוע–שבועיים', 'בלי תשלום חודשי חובה'],
+      stats: ['2,250₪ במבצע השקה', 'באוויר תוך שבוע–שבועיים', 'בלי תשלום חודשי חובה'],
     },
     services: {
       label: 'מה מקבלים',
@@ -396,10 +396,10 @@ export const t = {
       label: 'מחירים',
       h2: 'מחיר אחד קבוע. בלי הפתעות.',
       package: {
-        badge: 'מבצע השקה',
+        badge: 'מבצע השקה · 25% הנחה',
         name: 'אתר + גוגל',
         oldPrice: '3,000₪',
-        price: '2,500₪',
+        price: '2,250₪',
         priceNote: 'תשלום חד-פעמי',
         until: 'מחיר השקה עד 31.12.2026',
         items: [
@@ -597,7 +597,7 @@ export const t = {
       items: [
         {
           q: "כמה זה עולה?",
-          a: "הכל עולה 3,000₪, ובמבצע ההשקה 2,500₪ (עד 31.12.2026): האתר, הפרופיל העסקי בגוגל, הקידום הבסיסי, ודומיין ואחסון לשנה הראשונה. זה מחיר סגור שמסכמים לפני שמתחילים, בלי הפתעות.",
+          a: "הכל עולה 3,000₪, ובמבצע ההשקה 2,250₪ (עד 31.12.2026): האתר, הפרופיל העסקי בגוגל, הקידום הבסיסי, ודומיין ואחסון לשנה הראשונה. זה מחיר סגור שמסכמים לפני שמתחילים, בלי הפתעות.",
         },
         {
           q: "כמה זמן זה לוקח?",

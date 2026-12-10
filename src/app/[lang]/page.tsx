@@ -61,12 +61,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         // Launch price until 31.12.2026; after that, set price back to 3000 and drop priceValidUntil.
         makesOffer: {
           '@type': 'Offer',
-          price: 2500,
+          price: 2250,
           priceCurrency: 'ILS',
           priceValidUntil: '2026-12-31',
           priceSpecification: {
             '@type': 'PriceSpecification',
-            price: 2500,
+            price: 2250,
             priceCurrency: 'ILS',
           },
           itemOffered: {

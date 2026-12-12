@@ -308,15 +308,15 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             ],
           },
           {
-            h: 'מסלולים חודשיים',
+            h: 'מסלולים אחרי ההשקה',
             body: [
               {
                 list: [
-                  'המסלולים (Basic, ‏Pro ו‑Max) אופציונליים. החודש הראשון בכל מסלול עלינו.',
-                  'אפשר לשלם חודשי או שנתי. שינויים שלא נוצלו בחודש לא עוברים לחודש הבא.',
+                  'יש שני מסלולים אופציונליים: אחסון (350₪ לשנה) וליווי בגוגל (149₪ לחודש או 1,490₪ לשנה). השנה הראשונה של האחסון כלולה בחבילה, והחודש הראשון של ליווי בגוגל עלינו.',
+                  'בליווי בגוגל אפשר לשלם חודשי או שנתי. שינויים שלא נוצלו בחודש לא עוברים לחודש הבא.',
                   'שינוי קטן הוא עדכון של טקסט, תמונות, שעות פתיחה או מחירים, שלוקח עד כחצי שעה.',
                   'אפשר לבטל בכל עת בטלפון, בוואטסאפ או בכתב, בלי קנס. הביטול ייכנס לתוקף תוך 3 ימי עסקים, והחיוב ייפסק ממועד זה. בתשלום שנתי נחזיר את החלק היחסי על התקופה שנותרה.',
-                  'אחרי השנה הראשונה אפשר גם להשאיר רק דומיין ואחסון ב‑350₪ לשנה, או לקבל את האתר ולהעביר אותו לכל מקום.',
+                  'אם לא תרצו לחדש את האחסון, נעביר לכם את הדומיין ואת קבצי האתר בחינם, ותוכלו להעביר אותו לכל מקום.',
                 ],
               },
             ],
@@ -393,15 +393,15 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
             ],
           },
           {
-            h: 'Monthly plans',
+            h: 'Plans after launch',
             body: [
               {
                 list: [
-                  'The plans (Basic, Pro and Max) are optional. The first month of every plan is free.',
-                  "You can pay monthly or yearly. Unused changes don't carry over to the next month.",
+                  'There are two optional plans: Hosting (350₪ a year) and Google Care (149₪ a month or 1,490₪ a year). The first year of Hosting is included in the package, and the first month of Google Care is free.',
+                  "Google Care can be paid monthly or yearly. Unused changes don't carry over to the next month.",
                   'A small change is an update to text, photos, opening hours or prices that takes up to about 30 minutes.',
                   'You can cancel anytime by phone, WhatsApp or in writing, with no fee. Cancellation takes effect within 3 business days, and billing stops from then. On a yearly plan we refund the unused part.',
-                  'After the first year you can also keep just domain and hosting for 350₪ a year, or take your site and move it anywhere.',
+                  'If you don\'t renew Hosting, we\'ll hand over your domain and site files for free, so you can move it anywhere.',
                 ],
               },
             ],

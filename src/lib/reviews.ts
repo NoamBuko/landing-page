@@ -35,8 +35,8 @@ export const REVIEWS: Review[] = [
     source: 'google',
   },
   {
-    name: { he: 'ישראל מוזס', en: 'Israel Moses' },
-    business: { he: 'מוזס פרגולות', en: 'Moses Pergolas' },
+    name: { he: 'מוזס פרגולות', en: 'Mozes Pergolas' },
+    business: { he: 'פרגולות ודקים', en: 'Pergolas & decks' },
     text: {
       he: 'וואו נועם פצצה מהלכת\nאיזה שרות מטורף ומקצועי\nפשוט כיף לעבוד איתו',
       en: "Wow Noam is a walking bomb\nWhat a crazy and professional service\nIt's just fun to work with him",

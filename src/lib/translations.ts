@@ -207,7 +207,7 @@ export const t = {
         name: 'AirCor',
         tagline: 'Air conditioning & renovations · Beit Shemesh',
         points: [
-          'One site, two businesses: visitors choose air conditioning or renovations and land on a page built just for that service.',
+          'One site, two services: visitors choose air conditioning or renovations and land on a page built just for that one.',
           'Hebrew and English, with the same quality in both.',
           'Built to get calls: call and WhatsApp buttons everywhere, plus a quote form that asks the right questions.',
           'Each page is set up for its own local Google search, like "air conditioning in Beit Shemesh".',

@@ -68,8 +68,8 @@ export default function Nav({ translations: t, lang }: Props) {
         </span>
       </button>
 
-      {/* Desktop nav */}
-      <div className="hidden xl:flex items-center gap-8">
+      {/* Desktop nav: links centered in the bar, language toggle and CTA at the end */}
+      <div className="hidden xl:flex items-center gap-7 absolute left-1/2 -translate-x-1/2">
         {navLinks.map((link) => (
           <button
             key={link.id}
@@ -86,6 +86,8 @@ export default function Nav({ translations: t, lang }: Props) {
         >
           {t.nav.blog}
         </a>
+      </div>
+      <div className="hidden xl:flex items-center gap-4">
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => scrollTo('contact')}

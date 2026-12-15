@@ -79,6 +79,13 @@ export default function Nav({ translations: t, lang }: Props) {
             {link.label}
           </button>
         ))}
+        {/* The blog is its own page, so a link rather than a scroll button */}
+        <a
+          href={`/${lang}/blog`}
+          className={`text-base font-medium whitespace-nowrap transition-colors ${onDark ? 'text-foreground/75 hover:text-foreground' : 'text-muted hover:text-foreground'}`}
+        >
+          {t.nav.blog}
+        </a>
         <LangToggle lang={lang} onDark={onDark} />
         <button
           onClick={() => scrollTo('contact')}
@@ -125,6 +132,9 @@ export default function Nav({ translations: t, lang }: Props) {
               {link.label}
             </button>
           ))}
+          <a href={`/${lang}/blog`} className="text-base font-medium text-foreground">
+            {t.nav.blog}
+          </a>
           <button
             onClick={() => scrollTo('contact')}
             className="text-sm font-medium text-hero-dark px-5 py-2.5 rounded-full mt-1"

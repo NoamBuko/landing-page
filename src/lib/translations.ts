@@ -20,6 +20,7 @@ export const t = {
       process: 'How it works',
       about: 'About',
       faq: 'FAQ',
+      blog: 'Blog',
       contact: 'Contact',
       cta: 'Get in touch',
     },
@@ -326,6 +327,7 @@ export const t = {
       contactHeading: 'Contact',
       lang: 'en',
       legalNav: 'Legal',
+      blog: { label: 'Blog', href: '/en/blog' },
       businessIdLabel: 'Business no.',
       legal: [
         { label: 'Accessibility statement', href: '/en/accessibility' },
@@ -353,6 +355,7 @@ export const t = {
       process: 'איך זה עובד',
       about: 'אודות',
       faq: 'שאלות נפוצות',
+      blog: 'בלוג',
       contact: 'צרו קשר',
       cta: 'דברו איתנו',
     },
@@ -659,6 +662,7 @@ export const t = {
       contactHeading: 'יצירת קשר',
       lang: 'he',
       legalNav: 'מידע משפטי',
+      blog: { label: 'בלוג', href: '/he/blog' },
       businessIdLabel: 'עוסק מס׳',
       legal: [
         { label: 'הצהרת נגישות', href: '/he/accessibility' },

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/site';
 import { LEGAL_PAGES } from '@/lib/legal';
+import { POSTS } from '@/lib/blog';
 
 // Served at /sitemap.xml. Lists both locale homepages with hreflang
 // alternates so crawlers understand they are the same page in he/en.
@@ -31,5 +32,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...home, ...legal];
+  // The blog index and each post
+  const blogPaths = ['blog', ...POSTS.map((p) => `blog/${p.slug}`)];
+  const blog: MetadataRoute.Sitemap = blogPaths.flatMap((path) =>
+    (['he', 'en'] as const).map((locale) => ({
+      url: `${SITE_URL}/${locale}/${path}`,
+      lastModified,
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+      alternates: { languages: { he: `${SITE_URL}/he/${path}`, en: `${SITE_URL}/en/${path}` } },
+    })),
+  );
+
+  return [...home, ...legal, ...blog];
 }

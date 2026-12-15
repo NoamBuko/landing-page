@@ -65,6 +65,11 @@ export default function Footer({ translations: t }: Props) {
         {/* Legal pages */}
         <nav aria-label={f.legalNav} className="mb-6">
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            <li>
+              <a href={f.blog.href} className={linkClass}>
+                {f.blog.label}
+              </a>
+            </li>
             {f.legal.map((l) => (
               <li key={l.href}>
                 <a href={l.href} className={linkClass}>

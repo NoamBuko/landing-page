@@ -7,7 +7,7 @@ export const t = {
     meta: {
       title: 'Websites & Google Business Setup for Businesses | EnBee',
       description:
-        'Get found on Google and get more calls. We build your website, set up your Google Business profile and handle the basic SEO, for one fixed price with no mandatory monthly fees. Live in 1–2 weeks, anywhere in Israel.',
+        'Get found on Google and get more calls. We build your website, set up your Google Business profile and handle the basic SEO, for one fixed price with no mandatory monthly fees. Live within a week, anywhere in Israel.',
     },
     launchBar: {
       short: 'Launch offer: 25% off website + Google',
@@ -34,7 +34,7 @@ export const t = {
       scrollCue: 'Scroll down',
       rating: '5.0 on Google',
       ratingLabel: 'Rated 5 out of 5 on Google. See our reviews',
-      stats: ['2,250₪ launch price', 'Live in 1–2 weeks', 'No mandatory monthly fees'],
+      stats: ['2,250₪ launch price', 'Live within a week', 'No mandatory monthly fees'],
     },
     services: {
       label: 'What you get',
@@ -265,7 +265,7 @@ export const t = {
         },
         {
           q: "How long does it take?",
-          a: "Usually 1–2 weeks, from our first chat until your site is live. Google sometimes takes a few extra days to verify a new business profile.",
+          a: "Usually about a week, from our first chat until your site is live. Google sometimes takes a few extra days to verify a new business profile.",
         },
         {
           q: "What do I need to prepare?",
@@ -342,7 +342,7 @@ export const t = {
     meta: {
       title: 'בניית אתר לעסק + פרופיל עסקי בגוגל | EnBee',
       description:
-        'שימצאו אתכם בגוגל ויתקשרו. אנחנו בונים לכם אתר, מקימים או משפרים את הפרופיל העסקי שלכם בגוגל ודואגים לקידום הבסיסי, במחיר קבוע ובלי תשלום חודשי חובה. באוויר תוך שבוע–שבועיים, בכל הארץ.',
+        'שימצאו אתכם בגוגל ויתקשרו. אנחנו בונים לכם אתר, מקימים או משפרים את הפרופיל העסקי שלכם בגוגל ודואגים לקידום הבסיסי, במחיר קבוע ובלי תשלום חודשי חובה. באוויר תוך שבוע, בכל הארץ.',
     },
     launchBar: {
       short: 'מבצע השקה: 25% הנחה על אתר + גוגל',
@@ -369,7 +369,7 @@ export const t = {
       scrollCue: 'גללו למטה',
       rating: '5.0 בגוגל',
       ratingLabel: 'דירוג 5 מתוך 5 בגוגל. לביקורות שלנו',
-      stats: ['2,250₪ במבצע השקה', 'באוויר תוך שבוע–שבועיים', 'בלי תשלום חודשי חובה'],
+      stats: ['2,250₪ במבצע השקה', 'באוויר תוך שבוע', 'בלי תשלום חודשי חובה'],
     },
     services: {
       label: 'מה מקבלים',
@@ -600,7 +600,7 @@ export const t = {
         },
         {
           q: "כמה זמן זה לוקח?",
-          a: "בדרך כלל שבוע עד שבועיים, מהשיחה הראשונה ועד שהאתר שלכם באוויר. לפעמים גוגל לוקח עוד כמה ימים לאמת פרופיל עסקי חדש.",
+          a: "בדרך כלל בערך שבוע, מהשיחה הראשונה ועד שהאתר שלכם באוויר. לפעמים גוגל לוקח עוד כמה ימים לאמת פרופיל עסקי חדש.",
         },
         {
           q: "מה אני צריך להכין?",

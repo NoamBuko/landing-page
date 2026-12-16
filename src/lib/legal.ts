@@ -303,7 +303,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
           {
             h: 'זמנים ותיקונים',
             body: [
-              'בדרך כלל האתר עולה לאוויר תוך שבוע עד שבועיים מהרגע שקיבלנו את הפרטים מכם. אימות פרופיל עסקי חדש תלוי בגוגל ועשוי להימשך עוד כמה ימים.',
+              'בדרך כלל האתר עולה לאוויר תוך שבוע בערך מהרגע שקיבלנו את הפרטים מכם. אימות פרופיל עסקי חדש תלוי בגוגל ועשוי להימשך עוד כמה ימים.',
               'לפני העלייה לאוויר תראו את האתר ותוכלו לבקש תיקונים, עד שאתם מרוצים, במסגרת ההיקף שסיכמנו. שינויים מהותיים מעבר להיקף יתומחרו בנפרד, ורק בהסכמתכם.',
             ],
           },
@@ -388,7 +388,7 @@ export function getLegalDoc(page: LegalPage, lang: Lang): LegalDoc {
           {
             h: 'Timing and changes',
             body: [
-              'Sites usually go live within 1–2 weeks of receiving your details. Verifying a new Google Business profile depends on Google and can take a few more days.',
+              'Sites usually go live within about a week of receiving your details. Verifying a new Google Business profile depends on Google and can take a few more days.',
               "Before launch you see the site and can ask for changes until you're happy, within the agreed scope. Major changes beyond the scope are priced separately, and only with your agreement.",
             ],
           },

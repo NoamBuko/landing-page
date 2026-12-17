@@ -19,6 +19,11 @@ const MEDIA: Record<string, { video?: string; image: string; phones: [string, st
     image: '/work/nona/home.jpg',
     phones: ['/work/nona/menu-mobile.jpg', '/work/nona/abroad-mobile.jpg'],
   },
+  mozes: {
+    video: '/work/mozes/home.mp4',
+    image: '/work/mozes/home-poster.jpg',
+    phones: ['/work/mozes/home-mobile.jpg', '/work/mozes/work-mobile.jpg'],
+  },
 };
 
 export default function Work({ translations: t }: Props) {
@@ -41,11 +46,17 @@ export default function Work({ translations: t }: Props) {
 
         {/* One card per project, side by side on wide screens and stacked on phones.
             Each card: the desktop page with two phone screens on top, the text below. */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {w.projects.map((f, i) => {
             const media = MEDIA[f.id];
+            // In the two-column layout, an odd last card sits centered on its own row
+            const lone = i === w.projects.length - 1 && w.projects.length % 2 === 1;
             return (
-              <Reveal key={f.id} delay={100 + i * 100} className="h-full">
+              <Reveal
+                key={f.id}
+                delay={100 + i * 100}
+                className={`h-full ${lone ? 'md:col-span-2 md:justify-self-center md:w-[calc(50%-0.75rem)] xl:col-span-1 xl:w-auto' : ''}`}
+              >
                 <div className="card rounded-3xl p-6 sm:p-8 h-full">
                   <div className="flex flex-col gap-8 h-full">
                     <div className="flex flex-col flex-1">
@@ -68,22 +79,6 @@ export default function Work({ translations: t }: Props) {
                       >
                         {f.liveCta}
                       </a>
-                      <p className="mt-4 text-sm text-muted">
-                        {f.pagesLabel}{' '}
-                        {f.pages.map((page, i) => (
-                          <span key={page.url}>
-                            {i > 0 && ' · '}
-                            <a
-                              href={page.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="font-medium text-foreground underline underline-offset-4 decoration-honey/40 hover:decoration-honey"
-                            >
-                              {page.label}
-                            </a>
-                          </span>
-                        ))}
-                      </p>
                     </div>
 
                     {/* Visuals sit above the text */}
@@ -102,7 +97,7 @@ export default function Work({ translations: t }: Props) {
                               src={media.image}
                               alt={f.desktopAlt}
                               fill
-                              sizes="(min-width: 1024px) 35vw, 80vw"
+                              sizes="(min-width: 1280px) 28vw, (min-width: 768px) 42vw, 80vw"
                               className="object-cover object-top"
                             />
                           )}
@@ -112,14 +107,14 @@ export default function Work({ translations: t }: Props) {
                         <PhoneShot
                           src={media.phones[0]}
                           alt={f.phoneAlts[0]}
-                          sizes="(min-width: 1024px) 8vw, 20vw"
+                          sizes="(min-width: 1280px) 6vw, (min-width: 768px) 9vw, 20vw"
                         />
                       </div>
                       <div className="absolute right-0 bottom-0 w-[20%]">
                         <PhoneShot
                           src={media.phones[1]}
                           alt={f.phoneAlts[1]}
-                          sizes="(min-width: 1024px) 8vw, 20vw"
+                          sizes="(min-width: 1280px) 6vw, (min-width: 768px) 9vw, 20vw"
                         />
                       </div>
                     </div>
